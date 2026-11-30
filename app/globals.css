@@ -155,7 +155,9 @@
   --sidebar-border: oklch(0.895 0 0);
 }
 
-[data-style="modern"].dark {
+/* The second selector is for a modern island on a page in the other look (the home hero's tiles). */
+[data-style="modern"].dark,
+.dark [data-style="modern"] {
   --brand: oklch(0.68 0.17 262);
   --background: oklch(0.155 0 0);
   --foreground: oklch(0.95 0 0);

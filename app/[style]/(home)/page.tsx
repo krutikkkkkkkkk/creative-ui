@@ -52,7 +52,7 @@ export default async function Home({ params }: { params: StyleParams }) {
 }
 
 /** The component whose source sits under the paper in the install section. */
-const UNWRAPPED = "halftone-image"
+const UNWRAPPED = "etching"
 
 /* Four rules from the Classical Collage skill, which is also this site's art direction. */
 const HOUSE_RULES = [

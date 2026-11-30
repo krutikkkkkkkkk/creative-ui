@@ -13,6 +13,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { Separator } from "@/components/ui/separator"
+import { ComponentSearch } from "@/components/component-search"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { GithubLink } from "@/components/github-link"
 import { StyleToggle } from "@/components/style-toggle"
@@ -64,6 +65,7 @@ export function SiteHeader({ items, stars, style }: { items: ItemSummary[]; star
         </BreadcrumbList>
       </Breadcrumb>
       <div className="flex items-center gap-1">
+        <ComponentSearch items={items} className="mr-1" />
         {/* Beside the sidebar the header is narrow until xl; the count would run into the breadcrumb. */}
         <VisitorCount className="mr-1 max-xl:hidden" />
         <GithubLink stars={stars} />

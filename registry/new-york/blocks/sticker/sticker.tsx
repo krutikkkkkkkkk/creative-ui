@@ -28,6 +28,7 @@ const SPRINGS = {
   lift: [320, 30],
   slap: [700, 22],
   tilt: [240, 20],
+  light: [170, 22],
 } satisfies Record<string, Spring>
 
 /** The sticker touched last sits on top, like the real thing. */
@@ -302,6 +303,9 @@ interface Els {
   flapShadow: HTMLDivElement
   back: HTMLDivElement
   shade: HTMLDivElement
+  /** The gloss over the artwork and the lights that draw it. Absent on a matte sticker. */
+  sheen: () => HTMLDivElement | null
+  lights: () => SVGFEPointLightElement[]
 }
 
 function createSticker(el: Els, offset: Pt, get: () => Options) {
@@ -347,9 +351,17 @@ function createSticker(el: Els, offset: Pt, get: () => Options) {
     tiltV: 0,
     tiltT: 0,
     last: { x: 0, t: 0 },
+    /** Where the gloss sits, in the sticker's own space. It trails the pointer on a spring. */
+    light: { x: 0, y: 0 },
+    lightV: { x: 0, y: 0 },
+    lightT: { x: 0, y: 0 },
+    lightKey: "",
     raf: 0,
     prev: 0,
   }
+
+  /** Where the gloss rests when nothing is moving it: up and to the left, like light from a window. */
+  const restLight = (): Pt => ({ x: s.w * 0.28, y: s.h * 0.16 })
 
   function inside(p: Pt) {
     const sh = s.shape
@@ -464,9 +476,30 @@ function createSticker(el: Els, offset: Pt, get: () => Options) {
     el.liftShadow.style.transform = `translate(0, ${(2 + up * 12).toFixed(2)}px)`
     el.liftShadow.style.visibility = up > 0.002 ? "visible" : "hidden"
 
+    // The gloss: one light for a clear laminate, a ring of coloured ones for foil. The ring turns
+    // as the light crosses the sticker, so the colours trade places the way foil does.
+    const lights = el.lights()
+    if (lights.length) {
+      const ring = lights.length > 1 ? Math.min(s.w, s.h) * 0.34 : 0
+      const turn = (s.light.x / Math.max(1, s.w)) * Math.PI
+      const key = `${s.light.x.toFixed(1)},${s.light.y.toFixed(1)},${s.w},${s.h},${lights.length}`
+      if (key !== s.lightKey) {
+        s.lightKey = key
+        const z = (Math.max(s.w, s.h) * 0.55).toFixed(1)
+        lights.forEach((light, i) => {
+          const a = turn + (i * Math.PI * 2) / lights.length
+          light.setAttribute("x", (s.light.x + PAD + Math.cos(a) * ring).toFixed(1))
+          light.setAttribute("y", (s.light.y + PAD + Math.sin(a) * ring).toFixed(1))
+          light.setAttribute("z", z)
+        })
+      }
+    }
+    const sheen = el.sheen()
+
     const n = len(s.v)
     if (!s.anchor || n < 0.4 || dot(s.v, s.inward) <= 0) {
       el.front.style.clipPath = ""
+      if (sheen) sheen.style.clipPath = ""
       hide(el.back)
       hide(el.shade)
       hide(el.flapShadow)
@@ -480,7 +513,9 @@ function createSticker(el: Els, offset: Pt, get: () => Options) {
       { x: s.w + PAD, y: s.h + PAD },
       { x: -PAD, y: s.h + PAD },
     ]
-    el.front.style.clipPath = polygon(clipHalf(box, m, u, 1), 0)
+    const flat = clipHalf(box, m, u, 1)
+    el.front.style.clipPath = polygon(flat, 0)
+    if (sheen) sheen.style.clipPath = polygon(flat, PAD)
     const lifted = polygon(clipHalf(box, m, u, -1), PAD)
 
     // Reflection across the fold. It fixes the fold line and lands the anchor on its folded spot.
@@ -549,6 +584,14 @@ function createSticker(el: Els, offset: Pt, get: () => Options) {
     s.prev = now
     const snap = reduced()
     if (s.mode === "idle" && !s.held) reconcileHover()
+    // Carried, the gloss slides against the direction of travel, as it does on a card tipped in the hand.
+    if (s.mode === "carry") {
+      const rest = restLight()
+      s.lightT = {
+        x: clamp(rest.x - s.TV.x * 0.05, -s.w * 0.4, s.w * 1.4),
+        y: clamp(rest.y - s.TV.y * 0.05, -s.h * 0.4, s.h * 1.4),
+      }
+    }
 
     const steps = Math.max(1, Math.ceil(elapsed / (1 / 120)))
     const dt = elapsed / steps
@@ -561,6 +604,8 @@ function createSticker(el: Els, offset: Pt, get: () => Options) {
       ;[s.T.y, s.TV.y] = integrate(s.T.y, s.TV.y, s.Tt.y, SPRINGS.follow, dt)
       ;[s.lift, s.liftV] = integrate(s.lift, s.liftV, s.liftT, s.liftSpring, dt)
       ;[s.tilt, s.tiltV] = integrate(s.tilt, s.tiltV, s.tiltT, SPRINGS.tilt, dt)
+      ;[s.light.x, s.lightV.x] = integrate(s.light.x, s.lightV.x, s.lightT.x, SPRINGS.light, dt)
+      ;[s.light.y, s.lightV.y] = integrate(s.light.y, s.lightV.y, s.lightT.y, SPRINGS.light, dt)
     }
     // A fold springing flat must never swing through to the other side.
     if (s.anchor && s.mode !== "peel" && dot(s.v, s.inward) <= 0) {
@@ -574,6 +619,9 @@ function createSticker(el: Els, offset: Pt, get: () => Options) {
       s.lift = s.liftT
       s.tilt = 0
       s.tiltT = 0
+      s.lightT = restLight()
+      s.light = { ...s.lightT }
+      s.lightV = { x: 0, y: 0 }
     }
     render()
 
@@ -586,6 +634,8 @@ function createSticker(el: Els, offset: Pt, get: () => Options) {
       Math.abs(s.liftV) > 0.001 ||
       Math.abs(s.tilt) > 0.01 ||
       Math.abs(s.tiltV) > 0.01 ||
+      len(sub(s.light, s.lightT)) > 0.3 ||
+      len(s.lightV) > 0.5 ||
       s.want !== s.corner
     if (busy) kick()
     else {
@@ -626,6 +676,7 @@ function createSticker(el: Els, offset: Pt, get: () => Options) {
     s.liftSpring = SPRINGS.slap
     s.tiltT = 0
     buzz()
+    s.lightT = restLight()
     get().onStick({ ...s.Tt })
     kick()
   }
@@ -661,6 +712,9 @@ function createSticker(el: Els, offset: Pt, get: () => Options) {
       s.w = w
       s.h = h
       s.shape = null
+      s.lightT = restLight()
+      s.light = { ...s.lightT }
+      s.lightV = { x: 0, y: 0 }
       void rebuild()
       render()
     },
@@ -700,8 +754,14 @@ function createSticker(el: Els, offset: Pt, get: () => Options) {
     },
     move(e: PointerEvent) {
       if (s.pointer === null) {
-        if (e.pointerType !== "mouse" || !get().hoverPeel || reduced() || s.mode !== "idle" || s.held || !s.shape) return
+        if (e.pointerType !== "mouse" || reduced() || s.mode !== "idle" || s.held) return
         const p = local(e.clientX, e.clientY)
+        // The gloss follows the mouse across the sticker.
+        s.lightT = p
+        if (!get().hoverPeel || !s.shape) {
+          kick()
+          return
+        }
         const zone = Math.min(s.w, s.h) * 0.32 + get().border
         let best = -1
         let gap = zone
@@ -775,6 +835,7 @@ function createSticker(el: Els, offset: Pt, get: () => Options) {
     },
     leave() {
       s.want = -1
+      if (s.mode === "idle") s.lightT = restLight()
       kick()
     },
     key(e: KeyboardEvent) {
@@ -838,10 +899,13 @@ function Layer({
   ref,
   children,
   filter,
+  shown = false,
 }: {
   ref: React.Ref<HTMLDivElement>
   children: React.ReactNode
   filter: string
+  /** Most layers only appear mid-peel, switched on by the engine. The gloss is always there. */
+  shown?: boolean
 }) {
   return (
     <div
@@ -849,7 +913,7 @@ function Layer({
       aria-hidden
       inert
       className="pointer-events-none absolute"
-      style={{ inset: -PAD, transformOrigin: `${PAD}px ${PAD}px`, filter, visibility: "hidden" }}
+      style={{ inset: -PAD, transformOrigin: `${PAD}px ${PAD}px`, filter, visibility: shown ? undefined : "hidden" }}
     >
       <div className="absolute grid" style={{ inset: PAD }}>
         {children}
@@ -878,6 +942,15 @@ function Grow({ border }: { border: number }) {
   )
 }
 
+export type StickerFinish = "matte" | "gloss" | "holo"
+
+/** The lights behind each finish. One white light is a laminate; three coloured ones are foil. */
+const FINISH_LIGHTS: Record<StickerFinish, string[]> = {
+  matte: [],
+  gloss: ["#ffffff"],
+  holo: ["#7df3ff", "#ff9be0", "#fff59a"],
+}
+
 export interface StickerProps extends Omit<React.ComponentProps<"div">, "children"> {
   /** The sticker's artwork: an image, an inline SVG, or any element. Its painted shape becomes the die cut. */
   children: React.ReactNode
@@ -887,6 +960,14 @@ export interface StickerProps extends Omit<React.ComponentProps<"div">, "childre
   borderColor?: string
   /** Colour of the sticker's back, seen on the peeled flap. */
   backColor?: string
+  /**
+   * The surface. "gloss" is a clear laminate with a highlight that follows the mouse and slides as
+   * the sticker is carried; "holo" is foil, with coloured light that shifts as it moves; "matte" has
+   * no shine. Default "gloss".
+   */
+  finish?: StickerFinish
+  /** Print a faint ruled grid on the back, like the liner a sticker peels from. Default true. */
+  liner?: boolean
   /** Tilt, in degrees. */
   rotate?: number
   /** Share of the sticker, 0 to 1, that has to be peeled before it comes off in your hand. */
@@ -914,6 +995,8 @@ export function Sticker({
   border = 6,
   borderColor = "#ffffff",
   backColor = "#eceae4",
+  finish = "gloss",
+  liner = true,
   rotate = 0,
   threshold = 0.4,
   movable = true,
@@ -935,12 +1018,15 @@ export function Sticker({
   const flapShadowRef = React.useRef<HTMLDivElement>(null)
   const backRef = React.useRef<HTMLDivElement>(null)
   const shadeRef = React.useRef<HTMLDivElement>(null)
+  const sheenRef = React.useRef<HTMLDivElement>(null)
+  const lightsRef = React.useRef<(SVGFEPointLightElement | null)[]>([])
   const engineRef = React.useRef<Engine | null>(null)
   const [message, setMessage] = React.useState("")
 
   const uid = `sticker-${React.useId().replace(/[^a-zA-Z0-9_-]/g, "")}`
   const hintId = `${uid}-hint`
-  const ids = { cut: `${uid}-cut`, back: `${uid}-back`, ink: `${uid}-ink` }
+  const ids = { cut: `${uid}-cut`, back: `${uid}-back`, ink: `${uid}-ink`, sheen: `${uid}-sheen` }
+  const lights = FINISH_LIGHTS[finish]
   const start = React.useRef(defaultOffset ?? { x: 0, y: 0 }).current
 
   const options = React.useRef<Options>(null!)
@@ -967,6 +1053,8 @@ export function Sticker({
         flapShadow: flapShadowRef.current!,
         back: backRef.current!,
         shade: shadeRef.current!,
+        sheen: () => sheenRef.current,
+        lights: () => lightsRef.current.filter((light) => light !== null),
       },
       start,
       () => options.current
@@ -1004,7 +1092,7 @@ export function Sticker({
 
   React.useEffect(() => {
     engineRef.current?.sync()
-  }, [rotate])
+  }, [rotate, finish])
 
   return (
     <div
@@ -1027,18 +1115,79 @@ export function Sticker({
             <feOffset dy="2.5" result="softBlur" />
             <feFlood floodColor="#000" floodOpacity="0.12" />
             <feComposite in2="softBlur" operator="in" result="soft" />
+            {/* Thickness: a hairline round the cut, and a darker lip along the bottom edge. */}
+            <feMorphology in="grown" operator="dilate" radius="0.6" result="fat" />
+            <feComposite in="fat" in2="grown" operator="out" result="ring" />
+            <feFlood floodColor="#000" floodOpacity="0.1" />
+            <feComposite in2="ring" operator="in" result="outline" />
+            <feOffset in="grown" dy="-1.1" result="raised" />
+            <feComposite in="grown" in2="raised" operator="out" result="lip" />
+            <feFlood floodColor="#000" floodOpacity="0.14" />
+            <feComposite in2="lip" operator="in" result="edge" />
             <feMerge>
               <feMergeNode in="soft" />
               <feMergeNode in="tight" />
+              <feMergeNode in="outline" />
               <feMergeNode in="paper" />
               <feMergeNode in="SourceGraphic" />
+              <feMergeNode in="edge" />
             </feMerge>
           </filter>
           <filter id={ids.back} x="-50%" y="-50%" width="200%" height="200%" colorInterpolationFilters="sRGB">
             <Grow border={border} />
             <feFlood floodColor={backColor} />
-            <feComposite in2="grown" operator="in" />
+            <feComposite in2="grown" operator="in" result="paper" />
+            {liner && (
+              <>
+                {/* One 9px cell with a line down its left and along its top, tiled into a grid. */}
+                <feFlood x="0" y="0" width="1" height="9" floodColor="#000" floodOpacity="0.07" result="down" />
+                <feFlood x="0" y="0" width="9" height="1" floodColor="#000" floodOpacity="0.07" result="across" />
+                <feMerge x="0" y="0" width="9" height="9" result="cell">
+                  <feMergeNode in="down" />
+                  <feMergeNode in="across" />
+                </feMerge>
+                <feTile in="cell" result="grid" />
+                <feComposite in="grid" in2="grown" operator="in" result="lines" />
+                <feMerge>
+                  <feMergeNode in="paper" />
+                  <feMergeNode in="lines" />
+                </feMerge>
+              </>
+            )}
           </filter>
+          {lights.length > 0 && (
+            <filter id={ids.sheen} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+              <Grow border={border} />
+              {/* The softened edge is the only slope on the surface, so it catches a rim of light. */}
+              <feGaussianBlur in="grown" stdDeviation="1.4" result="bump" />
+              {lights.map((color, i) => (
+                <feSpecularLighting
+                  key={color}
+                  in="bump"
+                  surfaceScale={2.5}
+                  specularConstant={lights.length > 1 ? 0.38 : 0.42}
+                  specularExponent={lights.length > 1 ? 24 : 55}
+                  lightingColor={color}
+                  result={`glint${i}`}
+                >
+                  <fePointLight
+                    ref={(node) => {
+                      lightsRef.current[i] = node
+                    }}
+                    x={PAD + 20}
+                    y={PAD + 12}
+                    z={60}
+                  />
+                </feSpecularLighting>
+              ))}
+              <feMerge result="glints">
+                {lights.map((color, i) => (
+                  <feMergeNode key={color} in={`glint${i}`} />
+                ))}
+              </feMerge>
+              <feComposite in="glints" in2="grown" operator="in" />
+            </filter>
+          )}
           <filter id={ids.ink} x="-50%" y="-50%" width="200%" height="200%" colorInterpolationFilters="sRGB">
             <Grow border={border} />
             <feFlood floodColor="#000" />
@@ -1079,6 +1228,11 @@ export function Sticker({
         <div ref={frontRef} className="relative grid" style={{ filter: `url(#${ids.cut})` }}>
           {children}
         </div>
+        {lights.length > 0 && (
+          <Layer ref={sheenRef} filter={`url(#${ids.sheen})`} shown>
+            {children}
+          </Layer>
+        )}
         <Layer ref={flapShadowRef} filter={`url(#${ids.ink}) blur(3px)`}>
           {children}
         </Layer>

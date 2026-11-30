@@ -6,14 +6,49 @@ import { RefreshIcon } from "@hugeicons/core-free-icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { Sticker } from "@/registry/new-york/blocks/sticker/sticker"
-import { DemoControls, DemoPanel, DemoStage, Range, Swatches, Toggle } from "./controls"
+import { Sticker, type StickerFinish } from "@/registry/new-york/blocks/sticker/sticker"
+import { Choice, DemoControls, DemoPanel, DemoStage, Range, Swatches, Toggle } from "./controls"
 
 const backs = [
   { value: "#eceae4", label: "Paper" },
   { value: "#d9c4a0", label: "Kraft" },
   { value: "#c9cdd3", label: "Silver" },
 ] as const
+
+const finishes = [
+  { value: "set", label: "Mixed" },
+  { value: "matte", label: "Matte" },
+  { value: "gloss", label: "Gloss" },
+  { value: "holo", label: "Holo" },
+] as const
+
+type FinishChoice = (typeof finishes)[number]["value"]
+
+const SANS = "var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif"
+const MONO = "var(--font-geist-mono), ui-monospace, monospace"
+
+/* The set: the kind of stickers that end up on a developer's laptop. All drawn in code, so each
+   one is sharp at any size and its real outline becomes the die cut. */
+
+/** A keyboard key: a dark base with a lighter, slightly smaller top face. */
+function Keycap() {
+  const id = React.useId()
+  return (
+    <svg viewBox="0 0 100 100" className="h-auto w-full">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#44464e" />
+          <stop offset="1" stopColor="#2a2b31" />
+        </linearGradient>
+      </defs>
+      <rect x="3" y="3" width="94" height="94" rx="21" fill="#17181b" />
+      <rect x="9" y="6" width="82" height="80" rx="16" fill={`url(#${id})`} />
+      <text x="50" y="57" textAnchor="middle" fill="#fff" fontFamily={SANS} fontWeight="600" fontSize="31" letterSpacing="-1">
+        ⌘K
+      </text>
+    </svg>
+  )
+}
 
 /** A scalloped seal: `n` bumps around a circle. */
 function scallop(n: number, r: number, depth: number) {
@@ -26,106 +61,103 @@ function scallop(n: number, r: number, depth: number) {
   return `M${pts.join("L")}Z`
 }
 
-function Seal() {
+function Shipped() {
   return (
     <svg viewBox="0 0 100 100" className="h-auto w-full">
-      <path d={scallop(14, 45, 3.5)} fill="#d9714e" />
-      <circle cx="50" cy="50" r="34" fill="none" stroke="#f6e7d8" strokeWidth="1.2" strokeDasharray="2 2.4" />
-      <text x="50" y="47" textAnchor="middle" fill="#f6e7d8" fontFamily="Georgia, serif" fontSize="15" fontStyle="italic">
-        hand
-      </text>
-      <text x="50" y="63" textAnchor="middle" fill="#f6e7d8" fontFamily="Georgia, serif" fontSize="15" fontStyle="italic">
-        made
+      <path d={scallop(18, 45.5, 2.6)} fill="#10a05a" />
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="1.2" />
+      <path d="M36 43 L46 53 L65 33" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="50" y="72" textAnchor="middle" fill="#fff" fontFamily={SANS} fontWeight="600" fontSize="10.5" letterSpacing="2.2">
+        SHIPPED
       </text>
     </svg>
   )
 }
 
-function HoloStar() {
-  const id = React.useId()
+function Status() {
   return (
-    <svg viewBox="0 0 100 100" className="h-auto w-full">
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#a7f3e6" />
-          <stop offset="0.3" stopColor="#f5f0a0" />
-          <stop offset="0.55" stopColor="#f6b8e4" />
-          <stop offset="0.8" stopColor="#b9c4fb" />
-          <stop offset="1" stopColor="#a7f3e6" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M50 2 L60 36 L94 24 L68 50 L94 76 L60 64 L50 98 L40 64 L6 76 L32 50 L6 24 L40 36 Z"
-        fill={`url(#${id})`}
-        strokeLinejoin="round"
-      />
-      <circle cx="50" cy="50" r="3" fill="none" stroke="#8f7fae" strokeOpacity="0.5" />
-    </svg>
-  )
-}
-
-function Floppy() {
-  return (
-    <svg viewBox="0 0 90 100" className="h-auto w-full">
-      <path d="M6 4 H74 L86 16 V94 a4 4 0 0 1 -4 4 H8 a4 4 0 0 1 -4 -4 V8 a4 4 0 0 1 2 -4Z" fill="#ef8a5c" />
-      <rect x="20" y="4" width="46" height="32" rx="2" fill="#f7e5cf" />
-      <rect x="50" y="9" width="10" height="22" rx="1" fill="#5a463c" />
-      <rect x="14" y="50" width="62" height="42" rx="3" fill="#f7e5cf" />
-      <text x="45" y="78" textAnchor="middle" fill="#5a463c" fontFamily="system-ui, sans-serif" fontWeight="800" fontSize="16">
-        SAVE
-      </text>
-    </svg>
-  )
-}
-
-function Cursor() {
-  return (
-    <svg viewBox="0 0 80 90" className="h-auto w-full">
-      <path d="M6 4 L74 38 L44 46 L60 76 L46 84 L30 54 L8 74 Z" fill="#4766e8" strokeLinejoin="round" />
-      <path d="M12 12 L60 36" stroke="#fff" strokeOpacity="0.35" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-function Tag() {
-  return (
-    <div className="grid place-items-center rounded-full bg-[#387478] px-[1.4em] py-[0.55em] font-serif text-[clamp(13px,2.4vw,22px)] whitespace-nowrap text-[#f4f1ea] italic">
-      peel me
+    <div
+      className="flex items-center gap-[0.55em] rounded-full bg-[#111214] px-[1.1em] py-[0.55em] text-[clamp(11px,2.1vw,17px)] font-semibold whitespace-nowrap text-white"
+      style={{ fontFamily: MONO }}
+    >
+      <span className="size-[0.6em] rounded-full bg-[#34d399]" />
+      200 OK
     </div>
   )
 }
 
-function Smiley() {
+/** The site's own mark, as foil. */
+function Mark() {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/creative-ui-logo.png" alt="" draggable={false} className="h-auto w-full" />
+  )
+}
+
+/** A collaborator's cursor with its name tag, as in a multiplayer canvas. */
+function LiveCursor() {
+  return (
+    <svg viewBox="0 0 124 84" className="h-auto w-full">
+      <path d="M6 4 V54 L19.5 41.5 L29 62 L38.5 57.5 L29 37.5 H47 Z" fill="#2f6bff" strokeLinejoin="round" />
+      <rect x="40" y="46" width="80" height="34" rx="17" fill="#2f6bff" />
+      <text x="80" y="69" textAnchor="middle" fill="#fff" fontFamily={SANS} fontWeight="600" fontSize="18">
+        you
+      </text>
+    </svg>
+  )
+}
+
+/** A sticky note with its corner turned up. */
+function Note() {
   return (
     <svg viewBox="0 0 100 100" className="h-auto w-full">
-      <circle cx="50" cy="50" r="46" fill="#f4c542" />
-      <ellipse cx="36" cy="40" rx="5" ry="8" fill="#3b2f1e" />
-      <ellipse cx="64" cy="40" rx="5" ry="8" fill="#3b2f1e" />
-      <path d="M28 60 Q50 82 72 60" fill="none" stroke="#3b2f1e" strokeWidth="6" strokeLinecap="round" />
+      <path d="M4 4 H96 V68 L68 96 H4 Z" fill="#ffd84a" />
+      <path d="M96 68 L68 96 V72 a4 4 0 0 1 4 -4 Z" fill="#e2b332" />
+      <text x="14" y="42" fill="#3b3000" fontFamily={SANS} fontWeight="600" fontSize="23" letterSpacing="-0.6">
+        ship
+      </text>
+      <text x="14" y="66" fill="#3b3000" fontFamily={SANS} fontWeight="600" fontSize="23" letterSpacing="-0.6">
+        it.
+      </text>
     </svg>
   )
 }
 
-function Heart() {
+/** A name-tag label with the licence where the name would go. */
+function Licence() {
   return (
-    <svg viewBox="0 0 100 90" className="h-auto w-full">
-      <path d="M50 86 L10 46 A22 22 0 0 1 50 16 A22 22 0 0 1 90 46 Z" fill="#ec8fb2" strokeLinejoin="round" />
-      <path d="M22 34 a12 12 0 0 1 12 -10" fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth="4" strokeLinecap="round" />
+    <svg viewBox="0 0 100 72" className="h-auto w-full">
+      <rect width="100" height="72" rx="11" fill="#fff" />
+      <path d="M0 11 a11 11 0 0 1 11 -11 H89 a11 11 0 0 1 11 11 V27 H0 Z" fill="#e5484d" />
+      <text x="50" y="18.5" textAnchor="middle" fill="#fff" fontFamily={SANS} fontWeight="600" fontSize="10.5" letterSpacing="2.4">
+        LICENCE
+      </text>
+      <text x="50" y="59" textAnchor="middle" fill="#111214" fontFamily={SANS} fontWeight="600" fontSize="29" letterSpacing="-0.5">
+        MIT
+      </text>
     </svg>
   )
 }
 
-const stickers = [
-  { key: "seal", label: "Hand made seal", art: <Seal />, className: "left-[7%] top-[9%] w-[19%]", rotate: -8 },
-  { key: "star", label: "Holographic star", art: <HoloStar />, className: "left-[40%] top-[5%] w-[16%]", rotate: 12 },
-  { key: "floppy", label: "Floppy disk", art: <Floppy />, className: "left-[73%] top-[10%] w-[15%]", rotate: 8 },
-  { key: "cursor", label: "Cursor", art: <Cursor />, className: "left-[10%] top-[60%] w-[13%]", rotate: -12 },
-  { key: "tag", label: "Peel me tag", art: <Tag />, className: "left-[34%] top-[46%]", rotate: -5 },
-  { key: "smiley", label: "Smiley", art: <Smiley />, className: "left-[72%] top-[56%] w-[15%]", rotate: 10 },
-  { key: "heart", label: "Heart", art: <Heart />, className: "left-[50%] top-[73%] w-[11%]", rotate: -10 },
+const stickers: {
+  key: string
+  label: string
+  art: React.ReactNode
+  finish: StickerFinish
+  className: string
+  rotate: number
+}[] = [
+  { key: "key", label: "Command K key", art: <Keycap />, finish: "gloss", className: "left-[7%] top-[9%] w-[17%]", rotate: -8 },
+  { key: "shipped", label: "Shipped seal", art: <Shipped />, finish: "gloss", className: "left-[40%] top-[5%] w-[19%]", rotate: 9 },
+  { key: "mark", label: "creative-ui mark, in foil", art: <Mark />, finish: "holo", className: "left-[74%] top-[10%] w-[16%]", rotate: 7 },
+  { key: "cursor", label: "Live cursor", art: <LiveCursor />, finish: "gloss", className: "left-[8%] top-[56%] w-[25%]", rotate: -4 },
+  { key: "status", label: "200 OK status", art: <Status />, finish: "matte", className: "left-[37%] top-[45%]", rotate: -5 },
+  { key: "note", label: "Sticky note", art: <Note />, finish: "matte", className: "left-[73%] top-[52%] w-[18%]", rotate: 6 },
+  { key: "licence", label: "MIT licence label", art: <Licence />, finish: "gloss", className: "left-[45%] top-[70%] w-[18%]", rotate: -9 },
 ]
 
 export function StickerDemo() {
+  const [finish, setFinish] = React.useState<FinishChoice>("set")
   const [border, setBorder] = React.useState(6)
   const [back, setBack] = React.useState<string>(backs[0].value)
   const [threshold, setThreshold] = React.useState(0.4)
@@ -137,11 +169,13 @@ export function StickerDemo() {
   return (
     <DemoPanel>
       <DemoStage>
+        {/* A desk mat: a quiet dotted surface in both themes, so the white die cut always shows. */}
         <div
           key={round}
           className={cn(
-            "relative isolate aspect-[4/3] w-full max-w-[520px] overflow-hidden rounded-xl sm:aspect-[16/12]",
-            "bg-[#f2efe8] bg-[radial-gradient(circle_at_30%_20%,rgb(255_255_255/0.7),transparent_60%)] ring-1 ring-black/5"
+            "relative isolate aspect-[4/3] w-full max-w-[520px] overflow-hidden rounded-2xl sm:aspect-[16/12]",
+            "bg-[#f2f2f4] bg-[radial-gradient(circle,rgb(0_0_0/0.09)_1px,transparent_1.2px)] [background-size:16px_16px] ring-1 ring-black/5",
+            "dark:bg-[#1b1c20] dark:bg-[radial-gradient(circle,rgb(255_255_255/0.08)_1px,transparent_1.2px)] dark:ring-white/10"
           )}
         >
           {stickers.map((s) => (
@@ -149,6 +183,7 @@ export function StickerDemo() {
               key={s.key}
               label={s.label}
               rotate={s.rotate}
+              finish={finish === "set" ? s.finish : finish}
               border={border}
               backColor={back}
               threshold={threshold}
@@ -163,6 +198,7 @@ export function StickerDemo() {
         </div>
       </DemoStage>
       <DemoControls>
+        <Choice label="Finish" value={finish} options={finishes} onChange={setFinish} />
         <Range label="Border" value={border} onChange={setBorder} min={0} max={10} format={(v) => `${v} px`} />
         <Swatches label="Back" value={back} options={backs} onChange={setBack} />
         <Range

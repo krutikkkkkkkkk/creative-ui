@@ -1,5 +1,7 @@
 import Link from "next/link"
 import { getStarCount } from "@/lib/github"
+import { getSummaries } from "@/lib/registry"
+import { ComponentSearch } from "@/components/component-search"
 import type { UiStyle } from "@/lib/ui-style"
 import { cn } from "@/lib/utils"
 import { Logo } from "@/components/logo"
@@ -10,7 +12,9 @@ import { ThemeToggle } from "@/components/theme-toggle"
 import { VisitorCount } from "@/components/visitor-count"
 
 export async function HomeHeader({ style }: { style: UiStyle }) {
-  const stars = await getStarCount()
+  const [stars, summaries] = await Promise.all([getStarCount(), getSummaries(style)])
+  /* Only what the search shows, so the posters and banners stay out of the client payload. */
+  const searchItems = summaries.map(({ name, title, description, kind, isNew }) => ({ name, title, description, kind, isNew }))
 
   return (
     <header className="sticky top-0 z-20 border-b bg-background/80 backdrop-blur modern:border-b-0 modern:bg-transparent modern:pt-3 modern:backdrop-blur-none">
@@ -35,6 +39,7 @@ export async function HomeHeader({ style }: { style: UiStyle }) {
           </NavLink>
         </nav>
         <div className="ml-auto flex items-center gap-1">
+          <ComponentSearch items={searchItems} className="mr-1" />
           <VisitorCount className="mr-1 hidden sm:flex" />
           <GithubLink stars={stars} />
           <StyleToggle style={style} hideOnHome className="mx-1" />
