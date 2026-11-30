@@ -34,7 +34,7 @@ export async function HomeHeader({ style }: { style: UiStyle }) {
         <div className="ml-auto flex items-center gap-1">
           <VisitorCount className="mr-1 hidden sm:flex" />
           <GithubLink stars={stars} />
-          <StyleToggle style={style} className="mx-1" />
+          <StyleToggle style={style} hideOnHome className="mx-1" />
           <ThemeToggle />
         </div>
       </div>

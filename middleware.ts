@@ -7,6 +7,9 @@ import { DEFAULT_UI_STYLE, UI_STYLE_COOKIE, UI_STYLE_PARAM, isLiveUiStyle, isUiS
 
 const YEAR = 60 * 60 * 24 * 365
 
+/** Pages that look the same in either look: the landing page, which covers more than components. */
+const SINGLE_LOOK_PATHS = new Set(["/"])
+
 export function middleware(request: NextRequest) {
   const { nextUrl, cookies } = request
 
@@ -24,8 +27,9 @@ export function middleware(request: NextRequest) {
   }
 
   // A cookie saved while the look was live is ignored, not cleared, so it works again at launch.
+  // The landing page is one page for everyone, so it always comes from the default look's tree.
   const cookie = cookies.get(UI_STYLE_COOKIE)?.value
-  const style = isLiveUiStyle(cookie) ? cookie : DEFAULT_UI_STYLE
+  const style = SINGLE_LOOK_PATHS.has(nextUrl.pathname) ? DEFAULT_UI_STYLE : isLiveUiStyle(cookie) ? cookie : DEFAULT_UI_STYLE
   const target = nextUrl.clone()
   target.pathname = `/${style}${nextUrl.pathname === "/" ? "" : nextUrl.pathname}`
   return NextResponse.rewrite(target)

@@ -32,7 +32,10 @@ import { SHARE_URL, Testimonials } from "@/components/home/testimonials"
 import { PillLink } from "@/components/home-primitives"
 import { GrainOverlay } from "@/registry/new-york/blocks/grain-overlay/grain-overlay"
 
-/* Home page: one proof sheet for both looks. Every picture on it is rendered live by a registry
+/* Home page: the single landing page, the same for every visitor whatever look they picked
+   (middleware.ts always serves "/" from the classic tree, and the header hides the look toggle
+   here), because it will cover more than components. The `modern:` variants below are no longer
+   reached on this page. It is a proof sheet: every picture on it is rendered live by a registry
    component and labelled with that component's name, sections open with a running head and a
    full sentence, and nothing is shown that isn't real (no counters, no empty testimonial wall).
    The structure is written once. Classic sets it in serif with ruled lines and printer's marks;

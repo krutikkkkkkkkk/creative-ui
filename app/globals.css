@@ -205,6 +205,14 @@
   --key-hover: brightness(1.14);
 }
 
+/* The look toggle crossfades the page while the other look loads in (components/style-toggle.tsx).
+   Scoped to that switch, so no other navigation animates. */
+html[data-look-switch]::view-transition-old(root),
+html[data-look-switch]::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 @utility soft-surface {
   background-image: linear-gradient(180deg, var(--soft-top), var(--soft-bottom));
   box-shadow: var(--soft-shadow);

@@ -64,7 +64,8 @@ export function SiteHeader({ items, stars, style }: { items: ItemSummary[]; star
         </BreadcrumbList>
       </Breadcrumb>
       <div className="flex items-center gap-1">
-        <VisitorCount className="mr-1 max-sm:hidden" />
+        {/* Beside the sidebar the header is narrow until xl; the count would run into the breadcrumb. */}
+        <VisitorCount className="mr-1 max-xl:hidden" />
         <GithubLink stars={stars} />
         <StyleToggle style={style} className="mx-1" />
         <ThemeToggle />
