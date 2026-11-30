@@ -238,8 +238,7 @@
       "title": "DNA Carousel",
       "description": "A cinematic 3D image carousel where cards travel along two intertwined helix strands. Drag, swipe, scroll or use the arrow keys, with momentum, snapping, infinite looping, optional autoplay, blur and RGB-split depth effects, and reduced-motion support. No dependencies.",
       "meta": {
-        "addedAt": "2026-10-23",
-        "look": "classic"
+        "addedAt": "2026-10-23"
       },
       "files": [
         {
@@ -254,8 +253,7 @@
       "title": "Rotunda Carousel",
       "description": "Square images and videos arranged on a spinning ring, largest at a focus angle and tapering to small tiles opposite it. Auto-spins in either direction, eases to a stop on hover, enlarges the hovered tile, and spins by dragging around the centre or scrolling, with momentum. Optional links per tile, reduced-motion support, no dependencies.",
       "meta": {
-        "addedAt": "2026-10-23",
-        "look": "classic"
+        "addedAt": "2026-10-23"
       },
       "files": [
         {
@@ -276,6 +274,31 @@
       "files": [
         {
           "path": "registry/new-york/blocks/billow-gallery/billow-gallery.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-sheet",
+      "type": "registry:component",
+      "title": "Contact Sheet",
+      "description": "A grid of photo thumbnails that opens into a full-screen lightbox. It zooms out of the thumbnail you press, swipes, drags and pages with the arrow keys, has a thumbnail strip, and closes back into the photo you ended on. Built on ui-sdk's Dialog and Carousel, so the focus trap, scroll lock and ARIA are done.",
+      "docs": "Add `@layer ui-sdk;` at the top of your global stylesheet, above `@import \"tailwindcss\"`.",
+      "meta": {
+        "look": "modern",
+        "addedAt": "2026-11-30"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.20",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/blocks/contact-sheet/contact-sheet.tsx",
           "type": "registry:component"
         }
       ]
@@ -338,7 +361,8 @@
       "title": "Sticker",
       "description": "A die-cut sticker you can peel off and stick somewhere else. Drag from any edge and the flap folds back over itself with its pale backing, crease shading and a shadow underneath. Let go early and it falls flat; peel past a threshold and it comes off in your hand, tilting as you carry it, and slaps down where you drop it. The border is traced from the artwork's real shape, the nearest corner curls up on hover, and the keyboard can lift and move it.",
       "meta": {
-        "look": "classic"
+        "look": "classic",
+        "addedAt": "2026-11-24"
       },
       "registryDependencies": [
         "utils"
