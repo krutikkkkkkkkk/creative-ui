@@ -22,13 +22,13 @@ const providerOptions = [
 ] as const
 
 const mobileOptions = [
+  { value: "menu", label: "Sheet" },
   { value: "native", label: "Native app" },
-  { value: "menu", label: "Menu" },
 ] as const
 
 export function MailpickDemo() {
   const [set, setSet] = React.useState<keyof typeof providerSets>("all")
-  const [mobile, setMobile] = React.useState<"native" | "menu">("native")
+  const [mobile, setMobile] = React.useState<"native" | "menu">("menu")
   const [rememberLast, setRememberLast] = React.useState(true)
   const [picked, setPicked] = React.useState<string | null>(null)
 
@@ -61,7 +61,7 @@ function ContactCard() {
   const { open } = useMailpick()
 
   return (
-    <div className="mx-auto flex w-full max-w-sm flex-col gap-5 rounded-xl border bg-card p-6 text-card-foreground shadow-sm">
+    <div className="mx-auto flex w-full max-w-sm flex-col gap-5 squircle rounded-[22px] border bg-card p-6 text-card-foreground">
       <div className="flex flex-col gap-1.5">
         <h3 className="text-lg font-semibold tracking-tight">Start a project with us</h3>
         <p className="text-sm text-pretty text-muted-foreground">
