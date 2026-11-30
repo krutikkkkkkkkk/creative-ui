@@ -4,7 +4,7 @@ import * as React from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
+import { AiMagicIcon, ArrowRight01Icon, PuzzleIcon } from "@hugeicons/core-free-icons"
 
 import { COLLECTIONS, otherStyle, type UiStyle } from "@/lib/ui-style"
 import { cn } from "@/lib/utils"
@@ -119,6 +119,15 @@ export function ItemIndex({ entries, style }: { entries: IndexEntry[]; style: Ui
                   )}
                 />
               ) : null
+            )}
+            {!current.poster && (
+              <div className="absolute inset-0 grid place-items-center">
+                <HugeiconsIcon
+                  icon={current.kind === "skill" ? AiMagicIcon : PuzzleIcon}
+                  className="size-6 text-muted-foreground"
+                  strokeWidth={1.5}
+                />
+              </div>
             )}
           </div>
           <p className="mt-4 font-mono text-[10px] tracking-[.08em] text-muted-foreground uppercase modern:px-2.5">
