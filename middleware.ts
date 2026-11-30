@@ -32,7 +32,7 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Pages only: not API routes, Next internals, or anything with a file extension
-  // (/r/*.json, /art/*.webp, /llms.txt, /docs/[name]/llms.txt, icons).
-  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
+  // Pages only: not API routes, the MCP endpoint (app/mcp), Next internals, or anything with a
+  // file extension (/r/*.json, /art/*.webp, /llms.txt, /docs/[name]/llms.txt, icons).
+  matcher: ["/((?!api|mcp|_next|_vercel|.*\\..*).*)"],
 }

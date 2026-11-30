@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-mode="classic" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Direction</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Paper grain for the Artistic mode: inline SVG, so it needs no image domain in the CSP. -->
+    <svg class="grain" aria-hidden="true">
+      <filter id="grain-filter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#grain-filter)" />
+    </svg>
+
+    <main id="root" aria-live="polite">
+      <p class="status">Composing the direction…</p>
+    </main>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

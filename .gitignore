@@ -49,3 +49,6 @@ next-env.d.ts
 .agents/
 .claude/
 skills-lock.json
+
+# MCP cards, built by scripts/build-cards.mjs (predev, build)
+/lib/mcp/cards.generated.ts

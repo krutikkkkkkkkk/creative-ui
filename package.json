@@ -3,17 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/build-cards.mjs",
     "dev": "next dev --turbopack",
-    "build": "node scripts/stamp-dates.mjs && shadcn build && next build",
+    "build": "node scripts/stamp-dates.mjs && node scripts/build-cards.mjs && shadcn build && next build",
     "start": "next start",
     "lint": "next lint",
     "test": "node --test \"tests/**/*.test.mjs\"",
     "registry:build": "node scripts/stamp-dates.mjs && shadcn build",
-    "sync:skill": "node scripts/sync-skill.mjs"
+    "sync:skill": "node scripts/sync-skill.mjs",
+    "cards:build": "node scripts/build-cards.mjs"
   },
   "dependencies": {
     "@hugeicons/core-free-icons": "^4.3.5",
     "@hugeicons/react": "^1.1.10",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/server": "^2.4.0",
     "@radix-ui/react-label": "^2.1.7",
     "@radix-ui/react-slot": "^1.2.3",
     "@ui-sdk/core": "0.1.0-beta.20",
@@ -25,6 +29,7 @@
     "dodopayments": "^2.56.1",
     "geist": "^1.9.0",
     "lucide-react": "^0.487.0",
+    "mcp-handler": "^2.4.0",
     "next": "15.5.9",
     "next-themes": "^0.4.6",
     "radix-ui": "^1.8.1",
@@ -35,7 +40,7 @@
     "shadcn": "^3.0.0",
     "tailwind-merge": "^3.3.1",
     "tw-animate-css": "^1.3.6",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
@@ -46,7 +51,9 @@
     "eslint": "^9.32.0",
     "eslint-config-next": "15.3.1",
     "tailwindcss": "^4.1.11",
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.2",
+    "vite": "^8.4.0",
+    "vite-plugin-singlefile": "^2.3.4"
   },
   "overrides": {
     "@types/react": "19.1.2",
