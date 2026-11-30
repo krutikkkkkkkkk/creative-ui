@@ -13,10 +13,10 @@ export function isUiStyle(value: unknown): value is UiStyle {
   return UI_STYLES.includes(value as UiStyle)
 }
 
-/* The modern look is unfinished, so production serves classic only: the modern tree is not built,
-   middleware.ts ignores a modern cookie or link, and the toggle shows it as work in progress.
-   Local dev keeps both so the look can still be worked on. To launch modern, make this UI_STYLES. */
-export const LIVE_UI_STYLES: readonly UiStyle[] = process.env.NODE_ENV === "production" ? ["classic"] : UI_STYLES
+/* The looks production serves. Both are live. To hold back an unfinished look, leave it out here in
+   production: its tree is not built, middleware.ts ignores its cookie or link, and the toggle shows
+   it as work in progress. Local dev should keep every look so it can still be worked on. */
+export const LIVE_UI_STYLES: readonly UiStyle[] = UI_STYLES
 
 export function isLiveUiStyle(value: unknown): value is UiStyle {
   return LIVE_UI_STYLES.includes(value as UiStyle)
