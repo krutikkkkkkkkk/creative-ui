@@ -31,21 +31,21 @@ Schema: https://ui.shadcn.com/docs/registry/registry-json
 
 ## Share a Claude skill
 
-Skills ship as `registry:item` entries whose files install into the project's
-`.claude/skills/<name>/` folder (in shadcn targets, `~` means the project root).
+Skills are not in the shadcn registry. They live in `registry/skills/<name>/`, are listed in
+`skills.json` (which the site reads for the skill pages), and install with the
+[skills CLI](https://github.com/vercel-labs/skills) straight from this repo on GitHub.
 
 To add a skill from a GitHub repo, or to pull in updates after you change it there:
 
 ```bash
 npm run sync:skill -- https://github.com/krutikkkkkkkkk/classical-collage-web-design
-npm run registry:build
 ```
 
 The script copies the repo (minus README and .git) into `registry/skills/<name>/` and
-writes the item into `registry.json`. People install it with:
+writes the item into `skills.json`. Once pushed, people install it with:
 
 ```bash
-npx shadcn@latest add @creative-ui/classical-collage-web-design
+npx skills add krutikkkkkkkkk/creative-ui --skill classical-collage-web-design
 ```
 
 ## Deploy (Vercel)
@@ -58,16 +58,16 @@ npx shadcn@latest add @creative-ui/classical-collage-web-design
 
 ## Install from it
 
-`@creative-ui` is in the shadcn registry directory, so it works with no config:
+`@creative-ui` is in the shadcn registry directory, so components work with no config:
 
 ```bash
-npx shadcn@latest add @creative-ui/classical-collage-web-design
+npx shadcn@latest add @creative-ui/dna-carousel
 ```
 
 On an older shadcn CLI, use the direct URL:
 
 ```bash
-npx shadcn@latest add https://ui.krutikraut.com/r/classical-collage-web-design.json
+npx shadcn@latest add https://ui.krutikraut.com/r/dna-carousel.json
 ```
 
 ## Registry directory

@@ -76,7 +76,7 @@ export const DOCS_PAGES = [
 ]
 
 /** Site pages outside the docs, for the sitemap. */
-export const SITE_PAGES = ["/sponsor", "/sponsor/apply", "/sponsor/platform", "/license", "/privacy", "/terms", "/refund-policy"]
+export const SITE_PAGES = ["/skills", "/sponsor", "/sponsor/apply", "/sponsor/platform", "/license", "/privacy", "/terms", "/refund-policy"]
 
 /** schema.org graph for the home page: the site, its publisher and its author. */
 export function siteJsonLd() {

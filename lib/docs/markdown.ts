@@ -1,4 +1,12 @@
-import { displayTitle, installName, installUrl, kindOf, readItemFile, SITE_URL, type RegistryItem } from "@/lib/registry"
+import {
+  displayTitle,
+  installCommand,
+  installUrl,
+  kindOf,
+  readItemFile,
+  SITE_URL,
+  type RegistryItem,
+} from "@/lib/registry"
 import { docs as allDocs } from "@/lib/docs"
 
 /**
@@ -16,9 +24,12 @@ export async function itemMarkdown(item: RegistryItem) {
   out.push(`${isSkill ? "Claude skill" : "React component"} from Creative UI. Docs: ${SITE_URL}/docs/${item.name}`)
 
   out.push("## Installation")
-  out.push(fence(`npx shadcn@latest add ${installName(item.name)}`, "bash"))
-  out.push(`On an older shadcn CLI, use the URL: \`npx shadcn@latest add ${installUrl(item.name)}\``)
-  if (isSkill) out.push(`Files go into \`.claude/skills/${item.name}/\`.`)
+  out.push(fence(installCommand(item.name, isSkill ? "skill" : "component"), "bash"))
+  if (isSkill) {
+    out.push(`The skills CLI reads it from the GitHub repo. For Claude Code, files go into \`.claude/skills/${item.name}/\`.`)
+  } else {
+    out.push(`On an older shadcn CLI, use the URL: \`npx shadcn@latest add ${installUrl(item.name)}\``)
+  }
   if (item.docs) out.push(item.docs)
 
   if (item.dependencies?.length || item.registryDependencies?.length) {

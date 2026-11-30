@@ -7,7 +7,7 @@ import {
   SITE_URL,
   displayTitle,
   getItems,
-  installName,
+  installCommand,
   installUrl,
   kindOf,
   type RegistryItem,
@@ -131,7 +131,8 @@ function list(items: RegistryItem[], heading: string) {
 function detail(item: RegistryItem) {
   const look = item.meta?.look
   const collection = look ? `${COLLECTIONS[look].label} (${COLLECTIONS[look].tag})` : "Both collections"
-  const kind = kindOf(item) === "skill" ? "Claude skill (installs into .claude/skills)" : "Component"
+  const isSkill = kindOf(item) === "skill"
+  const kind = isSkill ? "Claude skill (installs into .claude/skills with the skills CLI)" : "Component"
 
   return [
     `## ${displayTitle(item)} (\`${item.name}\`)`,
@@ -139,9 +140,9 @@ function detail(item: RegistryItem) {
     "",
     "Install:",
     "```bash",
-    `npx shadcn@latest add ${installName(item.name)}`,
+    installCommand(item.name, isSkill ? "skill" : "component"),
     "```",
-    `On an older shadcn CLI: \`npx shadcn@latest add ${installUrl(item.name)}\``,
+    isSkill ? null : `On an older shadcn CLI: \`npx shadcn@latest add ${installUrl(item.name)}\``,
     "",
     `- Docs and live preview: ${SITE_URL}/docs/${item.name}`,
     `- Type: ${kind}`,

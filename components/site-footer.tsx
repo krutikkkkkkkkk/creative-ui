@@ -20,7 +20,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: "Docs", href: "/docs" },
       { label: "Installation", href: "/#installation" },
       { label: "Components", href: "/docs" },
-      { label: "Claude skills", href: "/docs" },
+      { label: "Skills", href: "/skills" },
       { label: "registry.json", href: "/r/registry.json", external: true },
     ],
   },

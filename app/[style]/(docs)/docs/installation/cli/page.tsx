@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
-import { getSummaries, installName, installUrl, NAMESPACE } from "@/lib/registry"
+import { getSummaries, installName, installUrl, NAMESPACE, skillsCommand } from "@/lib/registry"
 import { styleOf, type StyleParams } from "@/lib/ui-style"
 import { pageMetadata } from "@/lib/seo"
 import { InstallCommand } from "@/components/copy-command"
@@ -8,14 +9,15 @@ import { Code, DocPage, Note, Pager, Section, Step, Steps } from "@/components/d
 
 export const metadata: Metadata = pageMetadata({
   title: "CLI",
-  description: "Install creative-ui components and Claude skills with the shadcn CLI.",
+  description: "Install creative-ui components with the shadcn CLI, and Claude skills with the skills CLI.",
   path: "/docs/installation/cli",
 })
 
 export default async function CliPage({ params }: { params: StyleParams }) {
   const items = await getSummaries(await styleOf(params))
-  const first = items.find((i) => i.kind === "skill") ?? items[0]
+  const first = items.find((i) => i.kind === "component") ?? items[0]
   const name = first?.name ?? "<name>"
+  const skill = items.find((i) => i.kind === "skill")
 
   return (
     <DocPage
@@ -60,8 +62,22 @@ export default async function CliPage({ params }: { params: StyleParams }) {
 
       <Section title="Where files go">
         <Note>
-          Components land in <Code>components/</Code>. Skills land in <Code>.claude/skills/</Code>, where Claude Code
-          picks them up automatically. Each item page lists exactly which files it writes.
+          Components land in <Code>components/</Code>. Each item page lists exactly which files it writes.
+        </Note>
+      </Section>
+
+      <Section title="Skills">
+        <Note className="mb-4">
+          Claude skills don&apos;t go through shadcn. The skills CLI reads them straight from the GitHub repo and puts
+          them in <Code>.claude/skills/</Code>, where Claude Code picks them up automatically.
+        </Note>
+        <InstallCommand command={skillsCommand(skill?.name ?? "<name>")} />
+        <Note className="mt-4">
+          Every skill, ours and others&apos;, is on the{" "}
+          <Link href="/skills" className="font-medium text-foreground underline underline-offset-4">
+            Skills
+          </Link>{" "}
+          page.
         </Note>
       </Section>
 

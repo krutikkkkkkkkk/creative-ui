@@ -25,12 +25,10 @@ const CLIENTS = [
 export default async function McpPage({ params }: { params: StyleParams }) {
   const items = await getSummaries(await styleOf(params))
   const component = items.find((i) => i.kind === "component")
-  const skill = items.find((i) => i.kind === "skill")
 
   const prompts = [
     `Show me everything in the ${NAMESPACE} registry`,
     component && `Add the ${component.title} component from ${NAMESPACE}`,
-    skill && `Install the ${skill.title} skill from ${NAMESPACE}`,
     `Find a ${NAMESPACE} component for image effects and add it to the hero`,
   ].filter(Boolean) as string[]
 
@@ -94,8 +92,12 @@ export default async function McpPage({ params }: { params: StyleParams }) {
           ))}
         </ul>
         <Note className="mt-6">
-          Installs go through the same CLI, so files land where they always do. Components go to{" "}
-          <Code>components/</Code> and skills go to <Code>.claude/skills/</Code>.
+          Installs go through the same CLI, so components land in <Code>components/</Code> as usual. Claude skills
+          install with the skills CLI instead; see{" "}
+          <Link href="/skills" className="font-medium text-foreground underline underline-offset-4">
+            Skills
+          </Link>
+          .
         </Note>
       </Section>
 
