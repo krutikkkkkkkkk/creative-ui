@@ -31,7 +31,7 @@ const { open } = useMailpick()
   providers={[
     "gmail",
     "outlook",
-    { id: "acme", label: "Acme Mail", mark: "A", href: (mail) => \`https://mail.acme.com/compose?to=\${encodeURIComponent(mail.to.join(","))}\` },
+    { id: "acme", label: "Acme Mail", icon: AcmeLogo, href: (mail) => \`https://mail.acme.com/compose?to=\${encodeURIComponent(mail.to.join(","))}\` },
     "copy",
   ]}
   onSelect={({ provider }) => track("email_click", { provider })}
@@ -49,7 +49,7 @@ const { open } = useMailpick()
           type: "(ProviderId | Provider)[]",
           default: `["gmail", "outlook", "office", "yahoo", "app", "copy"]`,
           description:
-            "Which choices show, in order. `office` is Outlook for work and school accounts, `app` the default mail app. Custom options are `{ id, label, hint?, mark?, href: (mail) => string }`.",
+            "Which choices show, in order. `office` is Outlook for work and school accounts, `app` the default mail app. Custom options are `{ id, label, hint?, icon?, mark?, href: (mail) => string }`: `icon` is a component for the tile, and without one the tile shows `mark` or the label's first letter.",
         },
         { name: "title", type: "string", default: `"Send with"`, description: "The small label above the address." },
         {
@@ -116,7 +116,8 @@ const { open } = useMailpick()
     "Gmail, Outlook and Yahoo open in a new tab with to, cc, bcc, subject and body filled in. They're real links, not `window.open`, so popup blockers leave them alone. A `target=\"_blank\"` mailto link no longer leaves an empty tab behind.",
     "`+` in an address stays a plus, as the mailto spec says, so `name+tag@x.com` survives. Bad percent-encoding is shown as written instead of throwing.",
     "Copy address shows a check for 900 ms and closes. If the browser refuses the clipboard, the address is shown as text to select instead.",
-    "The options use plain letters rather than Gmail, Outlook or Yahoo logos, which keeps clear of their trademarks.",
+    "Gmail, Outlook and Yahoo show their colour logos on white tiles, the same in light and dark. The logos are trademarks of Google, Microsoft and Yahoo, used to name their services; the SVGs come from openly licensed sets (credits in the file). Give a provider your own `icon` to replace one.",
+    "Web options show a small ↗ on the highlighted row, since they open in a new tab.",
     "Built on `@ui-sdk/react` Menu, which handles focus, the arrow keys, Home and End, typeahead, Escape, Tab and the ARIA menu roles. Add `@layer ui-sdk;` at the top of your global stylesheet, above `@import \"tailwindcss\"`. It needs React 19, and this item pins 0.1.0-beta.20.",
   ],
 }

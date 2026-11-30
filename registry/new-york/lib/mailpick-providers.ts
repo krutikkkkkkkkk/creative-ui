@@ -1,3 +1,5 @@
+import type { ComponentType } from "react"
+
 import type { ParsedMailto } from "@/registry/new-york/lib/parse-mailto"
 
 /**
@@ -12,7 +14,9 @@ export type Provider = {
   label: string
   /** Small grey text under the label, like "Work or school". */
   hint?: string
-  /** One or two letters for the square beside the label. Defaults to the label's first letter. */
+  /** A logo for the tile beside the label. The built-in providers bring their own; custom ones show `mark`. */
+  icon?: ComponentType<{ className?: string }>
+  /** One or two letters for the tile when there's no icon. Defaults to the label's first letter. */
   mark?: string
   kind?: "web" | "app" | "copy"
   /** The compose URL for a `web` option. */
