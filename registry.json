@@ -78,7 +78,7 @@
       "name": "mailpick",
       "type": "registry:component",
       "title": "Mailpick",
-      "description": "Turns every mailto link into a small menu: Gmail, Outlook, Outlook for work or school, Yahoo Mail, the default mail app, or copy the address. Wrap the app once and existing links just work, with to, cc, subject and body filled in. Phones keep their own mail app. Built on ui-sdk Menu, so focus, arrow keys and ARIA are done.",
+      "description": "Turns every mailto link into a small menu: Gmail, Outlook, Outlook for work or school, Yahoo Mail, the default mail app, or copy the address. Wrap the app once and existing links just work, with to, cc, subject and body filled in. On phones it slides up as a bottom sheet. Built on ui-sdk Menu, so focus, arrow keys and ARIA are done.",
       "docs": "Add `@layer ui-sdk;` at the top of your global stylesheet, above `@import \"tailwindcss\"`. Then wrap your app in <MailpickProvider>.",
       "meta": {
         "look": "modern",

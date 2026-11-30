@@ -61,9 +61,9 @@ const { open } = useMailpick()
         {
           name: "mobile",
           type: `"native" | "menu"`,
-          default: `"native"`,
+          default: `"menu"`,
           description:
-            "On touch screens, let the phone's mail app open as usual, or show the menu anyway, as a bottom sheet on small screens.",
+            "On phones, show the choices as a bottom sheet (ui-sdk's sheet presentation), or let the phone's own mail app open as usual.",
         },
         {
           name: "rememberLast",
@@ -112,7 +112,7 @@ const { open } = useMailpick()
   ],
   notes: [
     "Only a plain left click opens the menu. Ctrl/⌘, Shift or Alt clicks, right clicks, links inside `data-mailpick=\"off\"`, and clicks something else already handled with `preventDefault()` all behave as if Mailpick weren't there.",
-    "Phones handle mailto well, so by default a tap there opens the phone's mail app. Set `mobile=\"menu\"` to show the menu anyway.",
+    "On phones the choices slide up as a bottom sheet you can swipe away, so a tap never jumps straight into one mail app. Set `mobile=\"native\"` to let the phone's own mail app open instead.",
     "Gmail, Outlook and Yahoo open in a new tab with to, cc, bcc, subject and body filled in. They're real links, not `window.open`, so popup blockers leave them alone. A `target=\"_blank\"` mailto link no longer leaves an empty tab behind.",
     "`+` in an address stays a plus, as the mailto spec says, so `name+tag@x.com` survives. Bad percent-encoding is shown as written instead of throwing.",
     "Copy address shows a check for 900 ms and closes. If the browser refuses the clipboard, the address is shown as text to select instead.",

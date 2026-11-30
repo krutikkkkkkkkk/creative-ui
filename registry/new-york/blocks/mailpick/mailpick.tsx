@@ -49,7 +49,7 @@ type MailpickProviderProps = {
   title?: string
   /** Catch plain mailto links under the provider. With `false`, only `MailpickLink` and `open()` show the menu. */
   intercept?: boolean
-  /** On touch screens, let the phone's mail app open, or show the menu as a bottom sheet anyway. */
+  /** On phones, show the choices as a bottom sheet (the default), or let the phone's own mail app open. */
   mobile?: "native" | "menu"
   /** Focus the visitor's last pick and tag it "Last used". Kept in localStorage only. */
   rememberLast?: boolean
@@ -119,7 +119,7 @@ function MailpickProvider({
   providers = defaultProviderIds,
   title = "Send with",
   intercept = true,
-  mobile = "native",
+  mobile = "menu",
   rememberLast = true,
   onSelect,
   side = "bottom",
@@ -241,12 +241,17 @@ function MailpickProvider({
           collisionPadding={8}
           finalFocus={() => anchorRef.current}
           className={cn(
-            "w-64 max-w-[calc(100vw-16px)] rounded-[var(--radius)] border bg-popover p-1.5 text-popover-foreground shadow-lg outline-none",
-            "origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-out",
-            "data-starting-style:scale-[0.97] data-starting-style:opacity-0",
-            "data-ending-style:scale-[0.97] data-ending-style:opacity-0 data-ending-style:duration-100",
+            "group/menu max-h-(--available-height) overflow-y-auto overscroll-contain border bg-popover text-popover-foreground outline-none",
+            // A popover beside the link: soft corners, a quiet lift, a quick scale from where it opened.
+            "data-[presentation=popover]:w-72 data-[presentation=popover]:max-w-[calc(100vw-16px)] data-[presentation=popover]:rounded-[18px] data-[presentation=popover]:[corner-shape:squircle] data-[presentation=popover]:p-1.5",
+            "data-[presentation=popover]:shadow-[0_1px_2px_rgb(0_0_0/0.04),0_16px_40px_-16px_rgb(0_0_0/0.28)]",
+            "data-[presentation=popover]:origin-(--transform-origin) data-[presentation=popover]:transition-[opacity,scale] data-[presentation=popover]:duration-150 data-[presentation=popover]:ease-[cubic-bezier(0.23,1,0.32,1)]",
+            "data-[presentation=popover]:data-starting-style:scale-[0.96] data-[presentation=popover]:data-starting-style:opacity-0",
+            "data-[presentation=popover]:data-ending-style:scale-[0.96] data-[presentation=popover]:data-ending-style:opacity-0 data-[presentation=popover]:data-ending-style:duration-100",
+            // A bottom sheet on phones (ui-sdk slides it up and lets a swipe close it): full width, big rows.
+            "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-t-[28px] data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:border-x-0 data-[presentation=sheet]:border-b-0",
+            "data-[presentation=sheet]:px-2 data-[presentation=sheet]:pb-[max(0.75rem,env(safe-area-inset-bottom))]",
             "motion-reduce:transition-none",
-            "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:p-2 data-[presentation=sheet]:pb-[max(0.75rem,env(safe-area-inset-bottom))]",
             className
           )}
           render={(props, state) => {
@@ -297,7 +302,11 @@ function MailpickMenu({ title, addresses, payload, options, last, copy, onChoose
     children: (
       <>
         {content}
-        {option.id === last && <span className="shrink-0 text-xs text-muted-foreground">Last used</span>}
+        {option.id === last && (
+          <span className="shrink-0 rounded-full border px-1.5 py-px text-[11px] leading-4 text-muted-foreground">
+            Last used
+          </span>
+        )}
         {newTab && (
           <ArrowUpRightIcon
             aria-hidden
@@ -310,11 +319,27 @@ function MailpickMenu({ title, addresses, payload, options, last, copy, onChoose
 
   return (
     <>
-      <div aria-hidden className="flex flex-col gap-0.5 px-2 pt-1.5 pb-2">
-        <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{title}</span>
-        <span title={addresses} className="truncate font-mono text-sm">
+      {/* The grab handle, only on the sheet. */}
+      <div aria-hidden className="hidden justify-center pt-2.5 pb-1 group-data-[presentation=sheet]/menu:flex">
+        <span className="h-1 w-9 rounded-full bg-foreground/15" />
+      </div>
+
+      <div
+        aria-hidden
+        className="flex flex-col gap-0.5 px-2 pt-1.5 pb-2.5 group-data-[presentation=sheet]/menu:px-3 group-data-[presentation=sheet]/menu:pt-2 group-data-[presentation=sheet]/menu:pb-3"
+      >
+        <span className="text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">{title}</span>
+        <span
+          title={addresses}
+          className="truncate text-sm font-medium group-data-[presentation=sheet]/menu:text-base"
+        >
           {addresses}
         </span>
+        {payload.mail.subject && (
+          <span title={payload.mail.subject} className="truncate text-xs text-muted-foreground">
+            {payload.mail.subject}
+          </span>
+        )}
       </div>
 
       {web.map((option) => (
@@ -326,7 +351,9 @@ function MailpickMenu({ title, addresses, payload, options, last, copy, onChoose
         />
       ))}
 
-      {web.length > 0 && local.length > 0 && <MenuSeparator className="-mx-1.5 my-1.5 h-px bg-border" />}
+      {web.length > 0 && local.length > 0 && (
+        <MenuSeparator className="mx-2 my-1.5 h-px bg-border group-data-[presentation=sheet]/menu:mx-3" />
+      )}
 
       {local.map((option) =>
         option.kind === "app" ? (
@@ -369,10 +396,12 @@ function MailpickMenu({ title, addresses, payload, options, last, copy, onChoose
 }
 
 const itemClass = cn(
-  "group/item flex min-h-10 w-full cursor-pointer items-center gap-3 rounded-md px-2 py-1.5 text-left text-sm outline-none select-none",
+  "group/item flex min-h-10 w-full cursor-pointer items-center gap-3 rounded-[12px] px-2 py-1.5 text-left text-sm outline-none select-none [corner-shape:squircle]",
+  "transition-[background-color,scale] duration-150 ease-out active:scale-[0.98] motion-reduce:transition-none",
   "data-highlighted:bg-accent data-highlighted:text-accent-foreground",
   "focus-visible:ring-2 focus-visible:ring-ring",
-  "pointer-coarse:min-h-11"
+  "pointer-coarse:min-h-11",
+  "group-data-[presentation=sheet]/menu:min-h-14 group-data-[presentation=sheet]/menu:rounded-[16px] group-data-[presentation=sheet]/menu:px-3 group-data-[presentation=sheet]/menu:text-base"
 )
 
 function Mark({
@@ -391,9 +420,9 @@ function Mark({
     return (
       <span
         aria-hidden
-        className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-white shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08),0_1px_2px_rgb(0_0_0/0.06)]"
+        className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-white shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08),0_1px_2px_rgb(0_0_0/0.06)] [corner-shape:squircle] group-data-[presentation=sheet]/menu:size-9 group-data-[presentation=sheet]/menu:rounded-[11px]"
       >
-        <Logo className="size-4" />
+        <Logo className="size-4 group-data-[presentation=sheet]/menu:size-5" />
       </span>
     )
   }
@@ -401,7 +430,8 @@ function Mark({
     <span
       aria-hidden
       className={cn(
-        "grid size-7 shrink-0 place-items-center rounded-[8px] text-[13px] font-semibold [&_svg]:size-[15px]",
+        "grid size-7 shrink-0 place-items-center rounded-[8px] text-[13px] font-semibold [corner-shape:squircle] [&_svg]:size-[15px]",
+        "group-data-[presentation=sheet]/menu:size-9 group-data-[presentation=sheet]/menu:rounded-[11px] group-data-[presentation=sheet]/menu:[&_svg]:size-[18px]",
         "transition-colors duration-150 ease-out",
         done
           ? "bg-primary text-primary-foreground"
