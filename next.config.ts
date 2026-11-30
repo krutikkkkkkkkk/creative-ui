@@ -1,5 +1,38 @@
 import type { NextConfig } from "next";
 
+/*
+ * Next 15 drops a client component from the client reference manifest when webpack merges it
+ * into a concatenated module that happens to get module id 0 (flight-manifest-plugin checks
+ * `if (concatenatedModId)`; Next 16 checks `!== null`). The page then fails to prerender with
+ * "Could not find the module ... in the React Client Manifest", which broke every production
+ * build once the billow-gallery demo landed on id 0. This moves any client module off id 0.
+ * Safe to delete after upgrading to Next 16.
+ */
+type ModuleId = string | number | null;
+type IdCompilation = {
+  chunkGraph: { getModuleId(m: unknown): ModuleId; setModuleId(m: unknown, id: number): void };
+  hooks: { moduleIds: { tap(opts: { name: string; stage: number }, fn: (modules: Iterable<unknown>) => void): void } };
+};
+class NoZeroModuleIdPlugin {
+  apply(compiler: { hooks: { compilation: { tap(name: string, fn: (c: IdCompilation) => void): void } } }) {
+    compiler.hooks.compilation.tap("NoZeroModuleIdPlugin", (compilation) => {
+      // A late stage, so this runs after webpack has assigned its deterministic ids.
+      compilation.hooks.moduleIds.tap({ name: "NoZeroModuleIdPlugin", stage: 1000 }, (modules) => {
+        const { chunkGraph } = compilation;
+        const used = new Set<string>();
+        for (const m of modules) used.add(String(chunkGraph.getModuleId(m)));
+        for (const m of modules) {
+          if (String(chunkGraph.getModuleId(m)) !== "0") continue;
+          let id = 1_000_000;
+          while (used.has(String(id))) id++;
+          used.add(String(id));
+          chunkGraph.setModuleId(m, id);
+        }
+      });
+    });
+  }
+}
+
 const nextConfig: NextConfig = {
   // Barrel packages: without this, `import { Slot } from "radix-ui"` in the button bundles every
   // Radix primitive (Dialog, Tooltip...) into each page that renders a button.
@@ -11,6 +44,10 @@ const nextConfig: NextConfig = {
   // missing there and the source views and the home tear card drop out an hour after each deploy.
   outputFileTracingIncludes: {
     "/*": ["./registry/**/*"],
+  },
+  webpack(config, { isServer }) {
+    if (!isServer) config.plugins.push(new NoZeroModuleIdPlugin());
+    return config;
   },
   // Item pages moved from /items/* to /docs/*; keep old links working.
   async redirects() {
