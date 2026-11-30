@@ -4,6 +4,10 @@ import { promises as fs } from "fs"
 import path from "path"
 
 import type { UiStyle } from "@/lib/ui-style"
+/* Imported, not read from disk: the bundler then knows every page depends on them, so an edit
+   to either file re-renders those pages in dev instead of serving a stale cached render. */
+import registryJson from "@/registry.json"
+import skillsJson from "@/skills.json"
 
 export const SITE_URL = "https://ui.krutikraut.com"
 export const GITHUB_URL = "https://github.com/krutikkkkkkkkk/creative-ui"
@@ -56,11 +60,6 @@ export function isNewItem(item: RegistryItem, now = Date.now()) {
   return Number.isFinite(added) && now - added < NEW_FOR_DAYS * 24 * 60 * 60 * 1000
 }
 
-async function readItemsFile(name: string): Promise<RegistryItem[]> {
-  const file = await fs.readFile(path.join(process.cwd(), name), "utf8")
-  return JSON.parse(file).items ?? []
-}
-
 export function kindOf(item: RegistryItem): ItemKind {
   const isSkill = item.files?.some((f) => f.target?.includes(".claude/skills/"))
   return isSkill ? "skill" : "component"
@@ -73,7 +72,8 @@ export function displayTitle(item: RegistryItem) {
 /** Components from registry.json (what shadcn builds into /r), then the Claude skills from
     skills.json, which install with the skills CLI and are not in the shadcn registry. */
 export async function getItems(): Promise<RegistryItem[]> {
-  const [components, skills] = await Promise.all([readItemsFile("registry.json"), readItemsFile("skills.json")])
+  const components = (registryJson.items ?? []) as RegistryItem[]
+  const skills = (skillsJson.items ?? []) as RegistryItem[]
   return [...components, ...skills]
 }
 
