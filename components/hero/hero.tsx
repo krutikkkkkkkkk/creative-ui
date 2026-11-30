@@ -6,8 +6,9 @@ import type { UiStyle } from "@/lib/ui-style"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { delay } from "@/components/home-primitives"
-import { CARD, HeroGrid } from "@/components/hero/hero-grid"
+import { HeroGrid } from "@/components/hero/hero-grid"
 import { McpConnect } from "@/components/hero/mcp-connect"
+import { CARD } from "@/components/home/soft"
 import { GoldLeaf } from "@/registry/new-york/blocks/gold-leaf/gold-leaf"
 import { GrainOverlay } from "@/registry/new-york/blocks/grain-overlay/grain-overlay"
 
@@ -85,7 +86,11 @@ export function Hero({ items }: { items: ItemSummary[]; style: UiStyle }) {
             </div>
 
             {/* The MCP server, in the same soft card as the tiles. */}
-            <div className={cn(CARD, "cc-rise mt-7 rounded-[22px] p-1.5 font-sans")} style={delay(240)}>
+            <div
+              id="mcp"
+              className={cn(CARD, "cc-rise mt-7 scroll-mt-24 rounded-[22px] p-1.5 font-sans")}
+              style={delay(240)}
+            >
               <McpConnect url={mcp} />
             </div>
           </div>

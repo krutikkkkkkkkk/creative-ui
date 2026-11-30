@@ -22,6 +22,7 @@ import { styleOf, type StyleParams, type UiStyle } from "@/lib/ui-style"
 import { InstallCommand } from "@/components/copy-command"
 import { JsonLd } from "@/components/json-ld"
 import { Hero } from "@/components/hero/hero"
+import { AiGets } from "@/components/home/ai-gets"
 import { CollectionCarousel } from "@/components/home/collection-carousel"
 import { Endpaper } from "@/components/home/endpaper"
 import { FileTear } from "@/components/home/file-tear"
@@ -94,17 +95,20 @@ async function HomeSheet({ items, style }: { items: ItemSummary[]; style: UiStyl
       <JsonLd data={siteJsonLd()} />
       <Hero items={items} style={style} />
 
-      {/* 01. The whole registry, one line each. */}
-      <section id="index" className={`${TEXT} scroll-mt-20 py-16 sm:py-24`}>
-        <SectionHead n="01" title="Index" meta={`${items.length} entries`} />
+      {/* 01. What the headline's promise is made of. */}
+      <AiGets n="01" items={items} className={`${TEXT} py-16 sm:py-24`} />
+
+      {/* 02. The whole registry, one line each. */}
+      <section id="index" className={`${TEXT} scroll-mt-20 pb-16 sm:pb-24`}>
+        <SectionHead n="02" title="Index" meta={`${items.length} entries`} />
         <div className="pt-10">
           <ItemIndex entries={entries} style={style} />
         </div>
       </section>
 
-      {/* 02. Install: tear the wrapper and the thing inside is a source file. */}
+      {/* 03. Install: tear the wrapper and the thing inside is a source file. */}
       <section id="installation" className={`${TEXT} scroll-mt-20 pb-16 sm:pb-24`}>
-        <SectionHead n="02" title="Install" meta="shadcn CLI · nothing to keep updated" />
+        <SectionHead n="03" title="Install" meta="shadcn CLI · nothing to keep updated" />
         <div className="grid gap-x-12 gap-y-14 pt-10 lg:grid-cols-12">
           <div className="flex min-w-0 justify-center lg:sticky lg:top-24 lg:col-span-5 lg:justify-start lg:self-start">
             {source && <FileTear name={UNWRAPPED} file={`components/${UNWRAPPED}.tsx`} {...source} />}
@@ -146,10 +150,10 @@ async function HomeSheet({ items, style }: { items: ItemSummary[]; style: UiStyl
         </div>
       </section>
 
-      {/* 03. The DNA carousel, wider than the text like the hero plate. */}
+      {/* 04. The DNA carousel, wider than the text like the hero plate. */}
       <section className="pb-16 sm:pb-24">
         <div className={TEXT}>
-          <SectionHead n="03" title="In motion" meta="Plate 3 · dna-carousel" />
+          <SectionHead n="04" title="In motion" meta="Plate 3 · dna-carousel" />
         </div>
         <div className={`${PLATE} pt-12`}>
           <div className="relative modern:soft-surface modern:overflow-hidden modern:rounded-[32px] modern:py-8">
@@ -159,10 +163,10 @@ async function HomeSheet({ items, style }: { items: ItemSummary[]; style: UiStyl
         </div>
       </section>
 
-      {/* 04. Claude skills. */}
+      {/* 05. Claude skills. */}
       {skills.length > 0 && (
         <section className={`${TEXT} pb-16 sm:pb-24`}>
-          <SectionHead n="04" title="Claude skills" meta="Installs to .claude/skills" />
+          <SectionHead n="05" title="Claude skills" meta="Installs to .claude/skills" />
           <Lead className="max-w-[26em] pt-10">
             A skill is a folder of instructions Claude Code reads before it starts.{" "}
             <span className="text-muted-foreground">
@@ -204,7 +208,7 @@ async function HomeSheet({ items, style }: { items: ItemSummary[]; style: UiStyl
       )}
 
       <div className={TEXT}>
-        <SponsorsBand n="05" className="pb-16 sm:pb-24" />
+        <SponsorsBand n="06" className="pb-16 sm:pb-24" />
         {TESTIMONIALS.length > 0 && <Testimonials />}
       </div>
 

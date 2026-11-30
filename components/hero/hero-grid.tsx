@@ -4,6 +4,7 @@ import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
 
 import { cn } from "@/lib/utils"
 import type { ItemSummary } from "@/lib/registry"
+import { CARD } from "@/components/home/soft"
 import { delay } from "@/components/home-primitives"
 import { HeroWall } from "@/components/hero/hero-wall"
 import type { BillowGalleryItem } from "@/registry/new-york/blocks/billow-gallery/billow-gallery"
@@ -16,10 +17,6 @@ import { WaxSeal } from "@/registry/new-york/blocks/wax-seal/wax-seal"
    opens its docs. Classic pieces are named in serif; modern pieces are named in sans and sit in a
    `data-style="modern"` island, so the modern look's tokens apply to them. Nothing here is a
    screenshot: every tile can be dragged, pressed, held or opened. */
-
-/** The hero's card: white, a hairline, and a soft two-layer shadow that lifts it off the paper. */
-export const CARD =
-  "border border-foreground/[0.06] bg-card shadow-[0_1px_1px_rgb(0_0_0/0.03),0_10px_28px_-14px_rgb(0_0_0/0.14)] dark:border-white/[0.08] dark:shadow-[0_1px_0_rgb(255_255_255/0.04)_inset,0_12px_28px_-14px_rgb(0_0_0/0.8)]"
 
 const CLASSIC_INK = "text-[#94691f] dark:text-[#d2a95a]"
 const MODERN_INK = "text-[oklch(0.57_0.21_264)] dark:text-[oklch(0.72_0.15_262)]"
