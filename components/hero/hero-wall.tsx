@@ -29,6 +29,7 @@ export function HeroWall({ items }: { items: BillowGalleryItem[] }) {
       aria-label={finePointer ? "Classical artworks, a wall you can drag" : "Classical artworks"}
       columnWidth={128}
       gap={12}
+      radius={16}
       perspective={900}
       drift={14}
       wheel={false}

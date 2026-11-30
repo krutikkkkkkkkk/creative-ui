@@ -18,7 +18,7 @@ export function CodeBlock({
   wrap?: boolean
 }) {
   return (
-    <div className={cn("min-w-0 overflow-hidden rounded-xl border bg-muted/40", className)}>
+    <div className={cn("squircle min-w-0 overflow-hidden rounded-[32px] border bg-muted/40", className)}>
       {title && (
         <div className="flex items-center gap-2 border-b px-4 py-2">
           <HugeiconsIcon icon={File01Icon} className="size-3.5 text-muted-foreground" strokeWidth={2} />

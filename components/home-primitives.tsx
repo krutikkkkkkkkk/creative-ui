@@ -36,8 +36,8 @@ const PILL_VARIANT = {
 } as const
 
 const PILL =
-  "h-11 gap-2 rounded-full px-5 font-mono text-[11px] font-normal tracking-[.08em] uppercase has-[>svg]:px-5 " +
-  "modern:rounded-[14px] modern:px-6 modern:has-[>svg]:px-6 modern:font-sans modern:text-[15px] modern:font-semibold modern:tracking-[-0.01em] modern:normal-case " +
+  "squircle h-11 gap-2 rounded-[16px] px-5 font-mono shadow-none text-[11px] font-normal tracking-[.08em] uppercase has-[>svg]:px-5 " +
+  "modern:rounded-[36px] modern:px-6 modern:has-[>svg]:px-6 modern:font-sans modern:text-[15px] modern:font-semibold modern:tracking-[-0.01em] modern:normal-case " +
   "modern:transition-[scale,filter,background-color] modern:duration-150 modern:ease-out modern:active:scale-[0.97]"
 
 export function PillLink({

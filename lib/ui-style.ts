@@ -13,10 +13,12 @@ export function isUiStyle(value: unknown): value is UiStyle {
   return UI_STYLES.includes(value as UiStyle)
 }
 
-/* The looks production serves. Both are live. To hold back an unfinished look, leave it out here in
-   production: its tree is not built, middleware.ts ignores its cookie or link, and the toggle shows
-   it as work in progress. Local dev should keep every look so it can still be worked on. */
-export const LIVE_UI_STYLES: readonly UiStyle[] = UI_STYLES
+/* The site has ONE theme since 2026-11-30: a blend of the two looks, served from the classic tree.
+   "classic" and "modern" live on as the two COLLECTIONS of components (below), not as looks to
+   switch between. With only the default listed here the modern tree is not built, and
+   middleware.ts ignores an old ui-style cookie or a ?style= link. The second look's styling code
+   (the modern: variants and tokens) is still in the repo and is being removed in steps. */
+export const LIVE_UI_STYLES: readonly UiStyle[] = [DEFAULT_UI_STYLE]
 
 export function isLiveUiStyle(value: unknown): value is UiStyle {
   return LIVE_UI_STYLES.includes(value as UiStyle)

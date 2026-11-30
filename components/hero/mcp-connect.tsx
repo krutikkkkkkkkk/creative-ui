@@ -143,17 +143,14 @@ export function McpConnect({ url }: { url: string }) {
     <>
       <div className="px-3 pt-2 pb-2.5">
         <h2 className="text-[15px] font-semibold tracking-[-0.015em]">MCP server</h2>
-        <p
-          aria-live="polite"
-          className="mt-0.5 text-[13px] leading-[1.35] text-pretty text-muted-foreground"
-        >
+        <p aria-live="polite" className="mt-0.5 text-[13px] leading-[1.35] text-pretty text-muted-foreground">
           {note ?? INTRO}
         </p>
       </div>
 
-      <div className="flex items-center gap-2 rounded-[16px] bg-foreground/[0.04] py-1 pr-1 pl-3.5">
+      <div className="-mx-1.5 flex items-center gap-2 border-y border-foreground/12 py-1 pr-2.5 pl-[1.125rem]">
         <code className="min-w-0 flex-1 truncate font-mono text-[13px]">{url.replace(/^https?:\/\//, "")}</code>
-        <CopyButton value={url} label="Copy the MCP address" className="size-9 rounded-full" />
+        <CopyButton value={url} label="Copy the MCP address" className="size-9 squircle rounded-[10px]" />
       </div>
 
       <div className="flex items-center gap-3 px-3 pt-2 pb-1">
@@ -175,7 +172,7 @@ export function McpConnect({ url }: { url: string }) {
                         rel={web ? "noreferrer" : undefined}
                         aria-label={`Add to ${client.label}`}
                         onClick={copyFor({ Logo, ...client })}
-                        className="relative grid size-9 place-items-center rounded-full bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_1px_2px_rgb(0_0_0/0.08)] outline-none transition-transform duration-150 ease-out after:absolute after:-inset-1 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card active:scale-[0.94] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-px"
+                        className="squircle relative grid size-9 place-items-center rounded-[10px] border border-black/15 bg-white outline-none transition-[scale,border-color] duration-150 ease-out after:absolute after:-inset-1 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card active:scale-[0.94] [@media(hover:hover)_and_(pointer:fine)]:hover:border-black/45"
                       >
                         <Logo className="size-[18px]" />
                       </a>

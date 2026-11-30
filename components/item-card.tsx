@@ -4,6 +4,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { AiMagicIcon, ArrowRight01Icon, PuzzleIcon } from "@hugeicons/core-free-icons"
 
 import type { ItemSummary } from "@/lib/registry"
+import { COLLECTIONS } from "@/lib/ui-style"
 import { cn } from "@/lib/utils"
 
 /* A piece hung on the gallery wall: the work on a tinted stage, a label beneath with what it is,
@@ -24,20 +25,24 @@ export function ItemCard({
   sizes?: string
 }) {
   const isSkill = item.kind === "skill"
-  const meta = [isSkill ? "Claude skill" : "Component", `${item.fileCount} ${item.fileCount === 1 ? "file" : "files"}`]
+  const meta = [
+    isSkill ? "Claude skill" : "Component",
+    !isSkill && item.look ? COLLECTIONS[item.look].label : null,
+    `${item.fileCount} ${item.fileCount === 1 ? "file" : "files"}`,
+  ].filter((part) => part !== null)
 
   return (
     <Link
       href={`/docs/${item.name}`}
       className={cn(
-        "group flex h-full flex-col rounded-2xl border bg-card p-1.5 transition-[border-color,box-shadow,scale] duration-200 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:scale-[0.99]",
+        "group squircle flex h-full flex-col rounded-[32px] border bg-card p-1.5 transition-[border-color,scale] duration-200 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:scale-[0.99]",
         "[@media(hover:hover)]:hover:border-foreground/20",
-        "modern:soft-surface modern:rounded-[28px] modern:border-0 modern:p-2 modern:transition-[scale,translate] modern:[@media(hover:hover)]:hover:-translate-y-0.5",
+        "modern:soft-surface modern:rounded-[36px] modern:border-0 modern:p-2 modern:transition-[scale,translate] modern:[@media(hover:hover)]:hover:-translate-y-0.5",
         EASE,
         className
       )}
     >
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] bg-paper ring-1 ring-border/60 modern:soft-well modern:rounded-[20px] modern:ring-0 dark:bg-muted/40">
+      <div className="relative aspect-[16/10] overflow-hidden squircle rounded-[22px] bg-paper ring-1 ring-border/60 modern:soft-well modern:rounded-[36px] modern:ring-0 dark:bg-muted/40">
         {item.poster ? (
           <Image
             src={item.poster}
@@ -55,7 +60,7 @@ export function ItemCard({
           </div>
         )}
         {item.isNew && (
-          <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-background/85 px-2 py-0.5 text-[11px] font-medium shadow-xs ring-1 ring-border/60 backdrop-blur">
+          <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 squircle rounded-[22px] bg-background/85 px-2 py-0.5 text-[11px] font-medium ring-1 ring-border/60 backdrop-blur">
             <span className="size-1.5 rounded-full bg-brand" />
             New
           </span>

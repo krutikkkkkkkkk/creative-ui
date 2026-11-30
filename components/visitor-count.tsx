@@ -80,7 +80,11 @@ function subscribePageViews(notify: () => void) {
 }
 
 function usePageViews() {
-  return React.useSyncExternalStore(subscribePageViews, () => pageViews, () => null)
+  return React.useSyncExternalStore(
+    subscribePageViews,
+    () => pageViews,
+    () => null
+  )
 }
 
 /** Counts one page view per route. Mounted once, in the root layout. */
@@ -157,5 +161,17 @@ export function VisitorCount({ className }: { className?: string }) {
         )}
       </div>
     </Badge>
+  )
+}
+
+/** The visitor count as plain text for a line of copy, such as the sidebar's "by ... · 2.6K visitors". Nothing until it loads. */
+export function VisitorText({ prefix = "" }: { prefix?: string }) {
+  const count = useVisitorCount()
+  if (count === null || count === false) return null
+  return (
+    <span title={`${count.toLocaleString("en")} ${count === 1 ? "visitor" : "visitors"}`}>
+      {prefix}
+      <span className="font-mono tabular-nums">{compact(count)}</span> {count === 1 ? "visitor" : "visitors"}
+    </span>
   )
 }

@@ -68,14 +68,14 @@ export function InstallCommand({
   className?: string
 }) {
   return (
-    <Tabs defaultValue="npm" className={cn("min-w-0 gap-0 overflow-hidden rounded-xl border bg-muted/40", className)}>
+    <Tabs defaultValue="npm" className={cn("squircle min-w-0 gap-0 overflow-hidden rounded-[32px] border bg-muted/40", className)}>
       <div className="flex items-center justify-between border-b px-2 py-1.5">
         <TabsList className="h-8 bg-transparent p-0">
           {MANAGERS.map((m) => (
             <TabsTrigger
               key={m.id}
               value={m.id}
-              className="h-7 rounded-md px-2.5 font-mono text-xs data-[state=active]:bg-background data-[state=active]:shadow-xs"
+              className="h-7 rounded-md px-2.5 font-mono text-xs data-[state=active]:bg-background data-[state=active]:shadow-none"
             >
               {m.id}
             </TabsTrigger>

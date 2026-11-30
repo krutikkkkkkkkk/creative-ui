@@ -1,8 +1,7 @@
-import Link from "next/link"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
 
-import { getItem, installCommand, readItemFile, skillIntro, type ItemSummary } from "@/lib/registry"
+import { GITHUB_URL, getItem, installCommand, readItemFile, skillIntro, type ItemSummary } from "@/lib/registry"
 import { cn } from "@/lib/utils"
 import { CommandLine } from "@/components/home/sheet"
 
@@ -27,6 +26,8 @@ export async function getSkillSheet(summary: ItemSummary) {
     intro: plain((skillMd && skillIntro(skillMd)) || summary.description),
     files: shown,
     more: ordered.length - shown.length,
+    /** The skill's folder on GitHub, where its SKILL.md and files can be read. */
+    source: root ? `${GITHUB_URL}/tree/main/${root.replace(/\/$/, "")}` : GITHUB_URL,
   }
 }
 
@@ -67,9 +68,9 @@ export function SkillCards({ skills, className }: { skills: SkillSheet[]; classN
             )}
           </ul>
           <CommandLine command={installCommand(s.name, "skill")} className="mt-auto" />
-          <Link href={`/docs/${s.name}`} className={`${ARROW_LINK} mt-4 self-start`}>
-            Read the skill <Arrow />
-          </Link>
+          <a href={s.source} target="_blank" rel="noreferrer" className={`${ARROW_LINK} mt-4 self-start`}>
+            Read it on GitHub <Arrow />
+          </a>
         </article>
       ))}
     </div>

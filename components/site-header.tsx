@@ -3,7 +3,6 @@
 import Link from "next/link"
 
 import type { ItemSummary } from "@/lib/registry"
-import type { UiStyle } from "@/lib/ui-style"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -13,21 +12,20 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { Separator } from "@/components/ui/separator"
+import { CollectionSwitch } from "@/components/collection-switch"
 import { ComponentSearch } from "@/components/component-search"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { GithubLink } from "@/components/github-link"
-import { StyleToggle } from "@/components/style-toggle"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { VisitorCount } from "@/components/visitor-count"
 import { useSitePathname } from "@/hooks/use-site-pathname"
 
-export function SiteHeader({ items, stars, style }: { items: ItemSummary[]; stars: number | null; style: UiStyle }) {
+export function SiteHeader({ items, stars }: { items: ItemSummary[]; stars: number | null }) {
   const pathname = useSitePathname()
   const name = pathname.startsWith("/docs/") ? pathname.split("/")[2] : null
   const item = name ? items.find((i) => i.name === name) : null
 
   return (
-    <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 rounded-t-xl border-b bg-background/80 px-4 backdrop-blur">
+    <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b bg-background/80 px-4 backdrop-blur">
       <SidebarTrigger className="-ml-1" />
       <Separator orientation="vertical" className="mr-2 data-[orientation=vertical]:h-4" />
       <Breadcrumb className="min-w-0 flex-1">
@@ -65,11 +63,9 @@ export function SiteHeader({ items, stars, style }: { items: ItemSummary[]; star
         </BreadcrumbList>
       </Breadcrumb>
       <div className="flex items-center gap-1">
+        <CollectionSwitch className="mr-1 h-8" />
         <ComponentSearch items={items} className="mr-1" />
-        {/* Beside the sidebar the header is narrow until xl; the count would run into the breadcrumb. */}
-        <VisitorCount className="mr-1 max-xl:hidden" />
         <GithubLink stars={stars} />
-        <StyleToggle style={style} className="mx-1" />
         <ThemeToggle />
       </div>
     </header>

@@ -3,11 +3,11 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { getSummaries, installName } from "@/lib/registry"
-import { COLLECTIONS, isLiveUiStyle, otherStyle, styleOf, type StyleParams } from "@/lib/ui-style"
 import { pageMetadata } from "@/lib/seo"
 import { InstallCommand } from "@/components/copy-command"
 import { Code, DocFrame, Note, PageHeader, Section } from "@/components/docs-prose"
 import { ItemGrid } from "@/components/item-card"
+import { DocsComponents } from "@/components/docs-components"
 
 export const metadata: Metadata = pageMetadata({
   title: "Introduction",
@@ -17,21 +17,29 @@ export const metadata: Metadata = pageMetadata({
 
 /* The Get started pages, in the order a new project needs them. */
 const GET_STARTED = [
-  { href: "/docs/installation/next", title: "Install Next.js", body: "Create an app with the App Router and TypeScript." },
-  { href: "/docs/installation/tailwind", title: "Install Tailwind CSS", body: "Add Tailwind CSS v4 with the PostCSS plugin." },
-  { href: "/docs/installation/utilities", title: "Add utilities", body: "Add the cn() class helper every component imports." },
+  {
+    href: "/docs/installation/next",
+    title: "Install Next.js",
+    body: "Create an app with the App Router and TypeScript.",
+  },
+  {
+    href: "/docs/installation/tailwind",
+    title: "Install Tailwind CSS",
+    body: "Add Tailwind CSS v4 with the PostCSS plugin.",
+  },
+  {
+    href: "/docs/installation/utilities",
+    title: "Add utilities",
+    body: "Add the cn() class helper every component imports.",
+  },
   { href: "/docs/installation/cli", title: "CLI", body: "Initialise shadcn, then install items by name." },
 ] as const
 
-export default async function DocsPage({ params }: { params: StyleParams }) {
-  const style = await styleOf(params)
-  const other = otherStyle(style)
-  const [items, otherItems] = await Promise.all([getSummaries(style), getSummaries(other)])
+export default async function DocsPage() {
+  const items = await getSummaries()
   const skills = items.filter((i) => i.kind === "skill")
   const components = items.filter((i) => i.kind === "component")
   const first = components[0]
-  // Pieces listed in the other look only, so this page can point at them once that look is live.
-  const elsewhere = isLiveUiStyle(other) ? otherItems.filter((i) => i.look === other).length : 0
 
   return (
     <DocFrame>
@@ -53,7 +61,7 @@ export default async function DocsPage({ params }: { params: StyleParams }) {
               <li key={step.href} className="min-w-0">
                 <Link
                   href={step.href}
-                  className="flex h-full flex-col gap-1 rounded-xl border px-4 py-3.5 transition-[border-color,background-color] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring [@media(hover:hover)]:hover:border-foreground/20 [@media(hover:hover)]:hover:bg-muted/40"
+                  className="squircle flex h-full flex-col gap-1 rounded-[32px] border px-4 py-3.5 transition-[border-color,background-color] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring [@media(hover:hover)]:hover:border-foreground/20 [@media(hover:hover)]:hover:bg-muted/40"
                 >
                   <span className="font-mono text-[10px] tracking-[.08em] text-muted-foreground tabular-nums">
                     {String(i + 1).padStart(2, "0")}
@@ -81,23 +89,7 @@ export default async function DocsPage({ params }: { params: StyleParams }) {
         </Section>
       )}
 
-      {components.length > 0 && (
-        <Section id="components" title="Components" aside={`${components.length}`}>
-          <ItemGrid items={components} />
-        </Section>
-      )}
-
-      {elsewhere > 0 && (
-        <Section title={`${COLLECTIONS[other].label} collection`} aside={`${elsewhere}`}>
-          <Note>
-            creative-ui has a second collection of {COLLECTIONS[other].blurb}.{" "}
-            <a href={`?style=${other}`} className="font-medium text-foreground underline underline-offset-4">
-              Switch to the {other} look
-            </a>{" "}
-            to browse {elsewhere === 1 ? "it" : `all ${elsewhere}`}.
-          </Note>
-        </Section>
-      )}
+      {components.length > 0 && <DocsComponents items={components} />}
     </DocFrame>
   )
 }

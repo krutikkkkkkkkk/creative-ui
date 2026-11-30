@@ -1,10 +1,10 @@
 "use client"
 
+import { inCollection, useCollection } from "@/components/collection-switch"
 import * as React from "react"
 import Link from "next/link"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
-  AiMagicIcon,
   ArrowUpRight01Icon,
   BookOpen01Icon,
   CommandLineIcon,
@@ -20,6 +20,7 @@ import {
 
 import type { ItemSummary } from "@/lib/registry"
 import { Logo } from "@/components/logo"
+import { VisitorText } from "@/components/visitor-count"
 import { Kbd } from "@/components/ui/kbd"
 import {
   Sidebar,
@@ -48,10 +49,7 @@ const GET_STARTED = [
   { href: "/docs/installation/mcp", label: "MCP Server", icon: McpServerIcon },
 ] as const
 
-export function AppSidebar({
-  items,
-  ...props
-}: { items: ItemSummary[] } & React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar({ items, ...props }: { items: ItemSummary[] } & React.ComponentProps<typeof Sidebar>) {
   const pathname = useSitePathname()
   const { setOpenMobile } = useSidebar()
   const [query, setQuery] = React.useState("")
@@ -70,15 +68,14 @@ export function AppSidebar({
   }, [])
 
   const q = query.trim().toLowerCase()
-  const filtered = q
-    ? items.filter((i) => `${i.title} ${i.name} ${i.description}`.toLowerCase().includes(q))
-    : items
-  const skills = filtered.filter((i) => i.kind === "skill")
-  const components = filtered.filter((i) => i.kind === "component")
+  const filtered = q ? items.filter((i) => `${i.title} ${i.name} ${i.description}`.toLowerCase().includes(q)) : items
+  const collection = useCollection()
+  // A search looks through both collections; otherwise the switch picks one.
+  const components = filtered.filter((i) => i.kind === "component" && (q !== "" || inCollection(i, collection)))
   const close = () => setOpenMobile(false)
 
   return (
-    <Sidebar variant="inset" {...props}>
+    <Sidebar {...props}>
       <SidebarHeader className="gap-3">
         <SidebarMenu>
           <SidebarMenuItem>
@@ -87,7 +84,10 @@ export function AppSidebar({
                 <Logo />
                 <div className="grid flex-1 text-left leading-tight">
                   <span className="truncate font-semibold tracking-tight">creative-ui</span>
-                  <span className="truncate text-xs text-muted-foreground">by Krutik Raut</span>
+                  <span className="truncate text-xs text-muted-foreground">
+                    by Krutik Raut
+                    <VisitorText prefix=" · " />
+                  </span>
                 </div>
               </Link>
             </SidebarMenuButton>
@@ -132,13 +132,10 @@ export function AppSidebar({
           </SidebarGroup>
         )}
 
-        <NavGroup label="Skills" icon={AiMagicIcon} items={skills} pathname={pathname} onNavigate={close} />
         <NavGroup label="Components" icon={PuzzleIcon} items={components} pathname={pathname} onNavigate={close} />
 
         {q && filtered.length === 0 && (
-          <p className="px-4 py-6 text-center text-sm text-muted-foreground">
-            Nothing matches “{query}”.
-          </p>
+          <p className="px-4 py-6 text-center text-sm text-muted-foreground">Nothing matches “{query}”.</p>
         )}
       </SidebarContent>
 
@@ -171,21 +168,31 @@ export function AppSidebar({
 
 function NavGroup({
   label,
+  action,
   icon,
   items,
   pathname,
   onNavigate,
 }: {
   label: string
+  /** Something to show at the end of the group's label row, such as the collection switch. */
+  action?: React.ReactNode
   icon: React.ComponentProps<typeof HugeiconsIcon>["icon"]
   items: ItemSummary[]
   pathname: string
   onNavigate: () => void
 }) {
-  if (items.length === 0) return null
+  if (items.length === 0 && !action) return null
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>{label}</SidebarGroupLabel>
+      {action ? (
+        <div className="flex items-center justify-between gap-2 pr-1">
+          <SidebarGroupLabel>{label}</SidebarGroupLabel>
+          {action}
+        </div>
+      ) : (
+        <SidebarGroupLabel>{label}</SidebarGroupLabel>
+      )}
       <SidebarGroupContent>
         <SidebarMenu>
           {items.map((item) => {

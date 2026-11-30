@@ -70,7 +70,7 @@ function SponsorTile({ sponsor }: { sponsor: Sponsor }) {
       rel="noreferrer sponsored"
       title={sponsor.offer ? `${sponsor.name}: ${sponsor.offer}` : sponsor.name}
       className={cn(
-        "flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg bg-muted/60 px-2 text-center transition-colors hover:bg-muted",
+        "flex min-w-0 flex-1 flex-col items-center justify-center gap-1 squircle rounded-[14px] bg-muted/60 px-2 text-center transition-colors hover:bg-muted",
         tile.height
       )}
     >
@@ -101,7 +101,7 @@ function EmptyTile({ tier }: { tier: Tier }) {
       href={SPONSOR_URL}
       title="Your logo here"
       className={cn(
-        "flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border border-dashed text-[11px] text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground",
+        "flex min-w-0 flex-1 items-center justify-center gap-1.5 squircle rounded-[14px] border border-dashed text-[11px] text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground",
         TILE[tier].height
       )}
     >

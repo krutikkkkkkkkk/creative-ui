@@ -31,7 +31,7 @@ import {
 } from "@/lib/registry"
 import { docs as allDocs } from "@/lib/docs"
 import { AUTHOR, pageMetadata } from "@/lib/seo"
-import { isLiveUiStyle, styleOf } from "@/lib/ui-style"
+import { COLLECTIONS } from "@/lib/ui-style"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -72,7 +72,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ItemPage({ params }: Props) {
   const { name } = await params
-  const [item, style] = await Promise.all([getItem(name), styleOf(params)])
+  const item = await getItem(name)
   if (!item) notFound()
 
   const kind = kindOf(item)
@@ -81,15 +81,15 @@ export default async function ItemPage({ params }: Props) {
   const Preview = previews[item.name]
   const docs = isSkill ? undefined : allDocs[item.name]
   const banner = await bannerOf(item.name)
-  /* Listed in the other look only. The page still renders, so shared links never 404. */
-  const otherLook = item.meta?.look && item.meta.look !== style ? item.meta.look : null
+  /* Which of the two collections a component belongs to, shown as a badge. */
+  const collection = !isSkill && item.meta?.look ? COLLECTIONS[item.meta.look] : null
 
   const contents = await Promise.all(files.map(async (f) => ({ file: f, code: await readItemFile(f.path) })))
   const skillMd = isSkill ? contents.find((c) => c.file.path.endsWith("/SKILL.md"))?.code : null
   const intro = skillMd ? skillIntro(skillMd) : null
 
-  /* Neighbours in this look's listing, in sidebar order. An item from the other look has none. */
-  const listed = await getSummaries(style)
+  /* Neighbours in the listing, in sidebar order. */
+  const listed = await getSummaries()
   const at = listed.findIndex((i) => i.name === item.name)
   const link = (i: (typeof listed)[number] | undefined) => i && { href: `/docs/${i.name}`, label: i.title }
   const prev = at > 0 ? link(listed[at - 1]) : undefined
@@ -114,7 +114,7 @@ export default async function ItemPage({ params }: Props) {
           <TabsContent value="preview">
             <div
               data-preview
-              className="grid min-h-96 place-items-center rounded-xl border p-4 classic:paper-grain modern:soft-well modern:border-transparent sm:p-8"
+              className="squircle grid min-h-96 place-items-center rounded-[32px] border p-4 classic:paper-grain modern:soft-well modern:border-transparent sm:p-8"
             >
               <Preview />
             </div>
@@ -173,7 +173,7 @@ export default async function ItemPage({ params }: Props) {
       />
       {/* Banner */}
       {banner && (
-        <div className="mb-10 overflow-hidden rounded-2xl border bg-muted/30 shadow-sm sm:mb-12">
+        <div className="squircle mb-10 overflow-hidden rounded-[32px] border bg-muted/30 sm:mb-12">
           <Image
             src={banner}
             alt={`${displayTitle(item)} banner`}
@@ -196,20 +196,16 @@ export default async function ItemPage({ params }: Props) {
             <Badge variant="outline" className="font-mono font-normal text-muted-foreground">
               {item.type}
             </Badge>
+            {collection && (
+              <Badge variant="outline" className="font-normal text-muted-foreground">
+                {collection.label} collection
+              </Badge>
+            )}
           </div>
         }
         title={displayTitle(item)}
         description={item.description && (isSkill ? (intro ?? item.description) : item.description)}
       >
-        {otherLook && isLiveUiStyle(otherLook) && (
-          <Note>
-            Part of the {otherLook} collection.{" "}
-            <a href={`?style=${otherLook}`} className="font-medium text-foreground underline underline-offset-4">
-              View it in the {otherLook} look
-            </a>
-            .
-          </Note>
-        )}
         <div className="flex flex-wrap gap-2">
           {!isSkill && <OpenInV0Button name={item.name} className="h-8" />}
           <CopyForLlmButton name={item.name} />
@@ -249,7 +245,7 @@ export default async function ItemPage({ params }: Props) {
           {Boolean(docs.exports?.length) && (
             <Section title="Also exported">
               <div className="@container">
-                <dl className="divide-y overflow-hidden rounded-xl border">
+                <dl className="squircle divide-y overflow-hidden rounded-[32px] border">
                   {docs.exports!.map((e) => (
                     <div
                       key={e.signature}
