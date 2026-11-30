@@ -113,7 +113,7 @@ export default async function ItemPage({ params }: Props) {
           <TabsContent value="preview">
             <div
               data-preview
-              className="grid min-h-96 place-items-center rounded-xl border bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-4 sm:p-8"
+              className="grid min-h-96 place-items-center rounded-xl border p-4 classic:paper-grain modern:soft-well modern:border-transparent sm:p-8"
             >
               <Preview />
             </div>

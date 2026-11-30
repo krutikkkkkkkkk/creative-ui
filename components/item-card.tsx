@@ -50,7 +50,7 @@ export function ItemCard({
             )}
           />
         ) : (
-          <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px]">
+          <div className="absolute inset-0 grid place-items-center classic:paper-grain modern:soft-well">
             <HugeiconsIcon icon={isSkill ? AiMagicIcon : PuzzleIcon} className="size-6 text-muted-foreground" strokeWidth={1.5} />
           </div>
         )}
