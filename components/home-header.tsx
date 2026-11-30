@@ -1,20 +1,17 @@
 import Link from "next/link"
 import { getStarCount } from "@/lib/github"
-import { getSummaries } from "@/lib/registry"
-import { ComponentSearch } from "@/components/component-search"
-import type { UiStyle } from "@/lib/ui-style"
 import { cn } from "@/lib/utils"
 import { Logo } from "@/components/logo"
 import { Button } from "@/components/ui/button"
 import { GithubLink } from "@/components/github-link"
-import { StyleToggle } from "@/components/style-toggle"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { VisitorCount } from "@/components/visitor-count"
 
-export async function HomeHeader({ style }: { style: UiStyle }) {
-  const [stars, summaries] = await Promise.all([getStarCount(), getSummaries(style)])
-  /* Only what the search shows, so the posters and banners stay out of the client payload. */
-  const searchItems = summaries.map(({ name, title, description, kind, isNew }) => ({ name, title, description, kind, isNew }))
+/* The header of the landing page, /skills, /sponsor and the legal pages. Everything in it has to
+   fit the same max-w-5xl column as the page under it, so it carries no search field (the docs
+   header has one, and Cmd/Ctrl+K lives there) and shows the visitor count only from lg up. */
+export async function HomeHeader() {
+  const stars = await getStarCount()
 
   return (
     <header className="sticky top-0 z-20 border-b bg-background/80 backdrop-blur modern:border-b-0 modern:bg-transparent modern:pt-3 modern:backdrop-blur-none">
@@ -39,10 +36,8 @@ export async function HomeHeader({ style }: { style: UiStyle }) {
           </NavLink>
         </nav>
         <div className="ml-auto flex items-center gap-1">
-          <ComponentSearch items={searchItems} className="mr-1" />
-          <VisitorCount className="mr-1 hidden sm:flex" />
+          <VisitorCount className="squircle mr-1 hidden rounded-[14px] lg:flex" />
           <GithubLink stars={stars} />
-          <StyleToggle style={style} hideOnHome className="mx-1" />
           <ThemeToggle />
         </div>
       </div>

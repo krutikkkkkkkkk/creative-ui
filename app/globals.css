@@ -177,6 +177,14 @@
   --sidebar-border: oklch(1 0 0 / 10%);
 }
 
+/* Smooth corners. `squircle` draws an element's rounded corners as a superellipse instead of a
+   circular arc, where the browser supports `corner-shape` (Chromium 139 and later). Elsewhere the
+   same radius is simply round. A squircle reads tighter than a round corner of the same radius,
+   so the radii paired with it are a step larger than they would be round. */
+@utility squircle {
+  corner-shape: squircle;
+}
+
 /* Raised and pressed-in surfaces, shared by both looks: `soft-surface` lifts a panel off the
    page with a lit top edge and a soft shadow, `soft-well` sinks one into it. */
 :root {

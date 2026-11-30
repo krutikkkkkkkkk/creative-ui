@@ -80,9 +80,10 @@ export async function getItems(): Promise<RegistryItem[]> {
   return [...components, ...skills].filter((item) => item.meta?.hidden !== true)
 }
 
-/** Every item on the site, or with `style` only the ones listed in that look. Item pages serve both looks' items; /r/*.json also serves the hidden ones. */
-export async function getSummaries(style?: UiStyle): Promise<ItemSummary[]> {
-  const items = (await getItems()).filter((item) => !style || !item.meta?.look || item.meta.look === style)
+/** Every item on the site, both collections together: `look` on each one says which collection it
+    belongs to. /r/*.json also serves the hidden ones. */
+export async function getSummaries(): Promise<ItemSummary[]> {
+  const items = await getItems()
   return Promise.all(
     items.map(async (item) => ({
       name: item.name,

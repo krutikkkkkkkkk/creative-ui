@@ -4,7 +4,7 @@ import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
 
 import { cn } from "@/lib/utils"
 import type { ItemSummary } from "@/lib/registry"
-import { CARD } from "@/components/home/soft"
+import { FRAME } from "@/components/home/soft"
 import { delay } from "@/components/home-primitives"
 import { HeroWall } from "@/components/hero/hero-wall"
 import type { BillowGalleryItem } from "@/registry/new-york/blocks/billow-gallery/billow-gallery"
@@ -13,13 +13,18 @@ import { MailpickLink, MailpickProvider } from "@/registry/new-york/blocks/mailp
 import { WaxSeal } from "@/registry/new-york/blocks/wax-seal/wax-seal"
 
 /* The hero's picture: four registry components, each one running, in one tidy grid. Every tile is
-   the same soft white card with the component on a rounded panel inside it and a row under it that
-   opens its docs. Classic pieces are named in serif; modern pieces are named in sans and sit in a
-   `data-style="modern"` island, so the modern look's tokens apply to them. Nothing here is a
-   screenshot: every tile can be dragged, pressed, held or opened. */
+   a hairline frame with the component on a plate inside it and a caption row under it that
+   opens its docs: no shadow, and only a small squircle corner. Classic pieces are named in serif; modern
+   pieces are named in sans and sit in a `data-style="modern"` island, so the modern tokens apply
+   to them. Nothing here is a screenshot: every tile can be dragged, pressed, held or opened. */
 
 const CLASSIC_INK = "text-[#94691f] dark:text-[#d2a95a]"
-const MODERN_INK = "text-[oklch(0.57_0.21_264)] dark:text-[oklch(0.72_0.15_262)]"
+const MODERN_INK = "text-foreground/55"
+const NO_BLUE = {
+  "--brand": "var(--foreground)",
+  "--press": "var(--foreground)",
+  "--ring": "color-mix(in oklch, var(--foreground) 40%, transparent)",
+} as React.CSSProperties
 
 const WALL: BillowGalleryItem[] = [
   {
@@ -96,7 +101,7 @@ function Tile({
   index: number
   /** Grid placement. */
   className?: string
-  /** Classes for the stage, the rounded panel the component runs in. */
+  /** Classes for the stage, the plate the component runs on. */
   stageClassName?: string
   children: React.ReactNode
 }) {
@@ -104,12 +109,13 @@ function Tile({
   return (
     <div
       data-style={modern ? "modern" : undefined}
-      className={cn(CARD, "cc-rise flex min-w-0 flex-col rounded-[26px] p-1.5 text-foreground", className)}
-      style={delay(200 + index * 70)}
+      className={cn(FRAME, "cc-rise flex min-w-0 flex-col p-1.5 text-foreground", className)}
+      // The home page has no blue: inside the modern tiles the accent and the focus ring take the ink.
+      style={modern ? { ...delay(200 + index * 70), ...NO_BLUE } : delay(200 + index * 70)}
     >
       <div
         className={cn(
-          "relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-[20px]",
+          "squircle relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-[22px]",
           modern && "bg-background",
           stageClassName
         )}
@@ -118,9 +124,9 @@ function Tile({
       </div>
       <Link
         href={`/docs/${name}`}
-        className="group flex h-12 shrink-0 items-center justify-between gap-3 rounded-[18px] pr-1.5 pl-3 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="group squircle flex h-12 shrink-0 items-center justify-between gap-3 rounded-[22px] pr-2 pl-2.5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <span className="flex min-w-0 flex-col gap-px">
+        <span className="flex min-w-0 flex-col gap-1">
           <span
             className={cn(
               "truncate leading-tight",
@@ -129,14 +135,21 @@ function Tile({
           >
             {title}
           </span>
-          <span className={cn("font-sans text-[12px] leading-none", modern ? MODERN_INK : CLASSIC_INK)}>{look}</span>
+          <span
+            className={cn(
+              "font-mono text-[10px] leading-none tracking-[.08em] uppercase",
+              modern ? MODERN_INK : CLASSIC_INK
+            )}
+          >
+            {look}
+          </span>
         </span>
-        <span
+        <HugeiconsIcon
+          icon={ArrowRight01Icon}
           aria-hidden
-          className="grid size-8 shrink-0 place-items-center rounded-full border border-foreground/10 bg-foreground/[0.03] text-foreground/70 transition-[translate,color] duration-200 ease-out group-hover:translate-x-0.5 group-hover:text-foreground"
-        >
-          <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" strokeWidth={2} />
-        </span>
+          className="size-4 shrink-0 text-foreground/45 transition-[translate,color] duration-200 ease-out group-hover:translate-x-0.5 group-hover:text-foreground"
+          strokeWidth={2}
+        />
       </Link>
     </div>
   )
@@ -183,14 +196,14 @@ export function HeroGrid({ items, className }: { items: ItemSummary[]; className
         look="modern"
         index={2}
         className="sm:col-span-3"
-        stageClassName="min-h-36 flex-col gap-2.5 bg-[linear-gradient(180deg,oklch(0.93_0.045_264),transparent_80%)] px-3 py-5 dark:bg-[linear-gradient(180deg,oklch(0.3_0.07_264),transparent_80%)]"
+        stageClassName="min-h-36 flex-col gap-2.5 bg-[#efeeea] px-3 py-5 dark:bg-[#1f1f21]"
       >
         <MailpickProvider>
           <p className="text-[12px] text-muted-foreground">hello@example.com</p>
           <MailpickLink
             to="hello@example.com"
             subject="New project"
-            className="soft-press inline-flex h-10 items-center rounded-[12px] px-4 text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap outline-none transition-transform duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97]"
+            className="squircle inline-flex h-10 items-center rounded-[14px] bg-foreground px-4 text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap text-background outline-none transition-[scale,background-color] duration-150 ease-out hover:bg-foreground/85 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97]"
           >
             Email the studio
           </MailpickLink>
@@ -203,7 +216,8 @@ export function HeroGrid({ items, className }: { items: ItemSummary[]; className
         look="modern"
         index={3}
         className="col-span-2 sm:col-span-3"
-        stageClassName="min-h-36 p-3"
+        // The thumbnails take the frame's small corner here; the component itself ships them rounder.
+        stageClassName="min-h-36 p-3 [&_[data-slot=contact-sheet]_button]:squircle [&_[data-slot=contact-sheet]_button]:rounded-[22px]"
       >
         <ContactSheet photos={PHOTOS} label="Field trip" columns={3} frameNumbers={false} />
       </Tile>

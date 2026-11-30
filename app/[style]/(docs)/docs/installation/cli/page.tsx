@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { getSummaries, installName, installUrl, NAMESPACE, skillsCommand } from "@/lib/registry"
-import { styleOf, type StyleParams } from "@/lib/ui-style"
 import { pageMetadata } from "@/lib/seo"
 import { InstallCommand } from "@/components/copy-command"
 import { Code, DocPage, Note, Pager, Section, Step, Steps } from "@/components/docs-prose"
@@ -13,8 +12,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/docs/installation/cli",
 })
 
-export default async function CliPage({ params }: { params: StyleParams }) {
-  const items = await getSummaries(await styleOf(params))
+export default async function CliPage() {
+  const items = await getSummaries()
   const first = items.find((i) => i.kind === "component") ?? items[0]
   const name = first?.name ?? "<name>"
   const skill = items.find((i) => i.kind === "skill")

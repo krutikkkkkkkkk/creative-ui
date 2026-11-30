@@ -85,7 +85,7 @@ export function ComponentSearch({ items, className }: { items: SearchEntry[]; cl
       <DialogContent
         className={cn(
           "fixed inset-x-0 top-[12vh] mx-auto my-0 h-fit w-[calc(100%-2rem)] max-w-xl p-0",
-          "overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-2xl outline-none",
+          "overflow-hidden squircle rounded-[36px] border bg-popover text-popover-foreground outline-none",
           "origin-top transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
           "data-starting-style:scale-[0.97] data-starting-style:opacity-0",
           "data-ending-style:scale-[0.97] data-ending-style:opacity-0 data-ending-style:duration-150",

@@ -43,7 +43,7 @@ export function PropsTable({ api, showName }: { api: ComponentApi; showName?: bo
         </div>
       )}
       <div className="@container">
-        <div className="overflow-hidden rounded-xl border">
+        <div className="squircle overflow-hidden rounded-[32px] border">
           <Table role="table" className="table-fixed @max-[38rem]:block">
             <colgroup>
               <col className="w-44" />

@@ -139,7 +139,7 @@ export function Step({
   return (
     <li className="group/step grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-4 sm:gap-x-5">
       <div className="flex flex-col items-center" aria-hidden>
-        <span className="grid size-7 shrink-0 place-items-center rounded-full border font-mono text-xs text-muted-foreground tabular-nums">
+        <span className="squircle grid size-7 shrink-0 place-items-center rounded-[10px] border font-mono text-xs text-muted-foreground tabular-nums">
           {n}
         </span>
         <span className="my-2 w-px flex-1 bg-border group-last/step:hidden" />
@@ -187,7 +187,7 @@ function PagerTile({ href, label, dir }: PagerLink & { dir: "prev" | "next" }) {
     <Link
       href={href}
       className={cn(
-        "group flex min-w-0 flex-col gap-1.5 rounded-xl border px-4 py-3.5 transition-[border-color,background-color] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring [@media(hover:hover)]:hover:border-foreground/20 [@media(hover:hover)]:hover:bg-muted/40",
+        "group squircle flex min-w-0 flex-col gap-1.5 rounded-[32px] border px-4 py-3.5 transition-[border-color,background-color] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring [@media(hover:hover)]:hover:border-foreground/20 [@media(hover:hover)]:hover:bg-muted/40",
         isNext && "items-end text-right"
       )}
     >
