@@ -24,7 +24,10 @@ export async function HomeHeader({ style }: { style: UiStyle }) {
           <NavLink href="/docs#components" className="hidden sm:inline-flex">
             Components
           </NavLink>
-          <NavLink href="/docs/installation/cli" className="hidden sm:inline-flex">
+          <NavLink href="/skills" className="hidden sm:inline-flex">
+            Skills
+          </NavLink>
+          <NavLink href="/docs/installation/cli" className="hidden md:inline-flex">
             Installation
           </NavLink>
           <NavLink href="/sponsor" className="max-[379px]:hidden">

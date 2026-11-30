@@ -4,9 +4,12 @@ Thanks for helping out. This repo is a [shadcn registry](https://ui.shadcn.com/d
 served at https://ui.krutikraut.com. It holds two kinds of items:
 
 - **Components** – React/Tailwind files installed with `npx shadcn@latest add`.
-- **Claude skills** – `SKILL.md` bundles installed into a project's `.claude/skills/` folder.
+- **Claude skills** – `SKILL.md` bundles installed into a project's `.claude/skills/` folder with
+  the [skills CLI](https://github.com/vercel-labs/skills): `npx skills add krutikkkkkkkkk/creative-ui --skill <name>`.
 
-Both are declared in `registry.json` and built into `public/r/*.json` by `shadcn build`.
+Components are declared in `registry.json` and built into `public/r/*.json` by `shadcn build`.
+Skills are not in the shadcn registry: they are listed in `skills.json`, which the site reads for
+the skill pages, and the skills CLI installs them straight from `registry/skills/<name>/` on GitHub.
 
 ## Setup
 
@@ -76,14 +79,14 @@ frontmatter.
 
 ```bash
 npm run sync:skill -- https://github.com/<you>/<skill-repo>
-npm run registry:build
 ```
 
 The sync script copies the repo (minus `README.md`, `.git` and `.github`) into
-`registry/skills/<name>/` and writes or replaces the `registry:item` entry in `registry.json`.
+`registry/skills/<name>/` and writes or replaces the skill's entry in `skills.json`.
 Re-run the same command to pull in updates from the skill repo.
 
-Commit both the files under `registry/skills/<name>/` and the `registry.json` change.
+Commit both the files under `registry/skills/<name>/` and the `skills.json` change. Once pushed,
+the skill installs with `npx skills add krutikkkkkkkkk/creative-ui --skill <name>`.
 
 To give an item a hero image, add `public/banners/<name>.png` (16:9, around 3200×1800). It is
 picked up automatically on the item page and used as the page's social preview image.

@@ -1,5 +1,6 @@
 // Pulls a Claude skill from a GitHub repo into registry/skills/<name>
-// and writes/updates its registry:item entry in registry.json.
+// and writes/updates its entry in skills.json. Skills are not in the shadcn registry: people
+// install them with `npx skills add krutikkkkkkkkk/creative-ui --skill <name>`.
 //
 // Usage: node scripts/sync-skill.mjs <github-repo-url> [skill-name]
 //   e.g. node scripts/sync-skill.mjs https://github.com/krutikkkkkkkkk/classical-collage-web-design
@@ -79,7 +80,7 @@ const item = {
   type: "registry:item",
   title: `${title} (Claude skill)`,
   description,
-  // Printed by the shadcn CLI after install, so users know what the reference code expects.
+  // Shown on the skill's page, so users know what the reference code expects.
   ...(imports.size && {
     docs: `This skill includes reference code that imports ${[...imports].sort().join(", ")}. Those files have type-checking and lint turned off, so they won't break your project. To use one in your app, install its packages and delete the header at the top of the file.`,
   }),
@@ -90,11 +91,11 @@ const item = {
   })),
 }
 
-const registry = JSON.parse(fs.readFileSync("registry.json", "utf8"))
-const i = registry.items.findIndex((x) => x.name === name)
+const skills = JSON.parse(fs.readFileSync("skills.json", "utf8"))
+const i = skills.items.findIndex((x) => x.name === name)
 // Keep the original publish date when re-syncing; a new skill is dated today.
-item.meta = { ...registry.items[i]?.meta, addedAt: registry.items[i]?.meta?.addedAt ?? new Date().toISOString().slice(0, 10) }
-if (i >= 0) registry.items[i] = item
-else registry.items.push(item)
-fs.writeFileSync("registry.json", JSON.stringify(registry, null, 2) + "\n")
-console.log(`Synced ${files.length} files for "${name}". Run: npm run registry:build`)
+item.meta = { ...skills.items[i]?.meta, addedAt: skills.items[i]?.meta?.addedAt ?? new Date().toISOString().slice(0, 10) }
+if (i >= 0) skills.items[i] = item
+else skills.items.push(item)
+fs.writeFileSync("skills.json", JSON.stringify(skills, null, 2) + "\n")
+console.log(`Synced ${files.length} files for "${name}" into skills.json. Commit registry/skills/${name}/ and skills.json.`)

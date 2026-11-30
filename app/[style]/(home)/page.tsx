@@ -10,11 +10,11 @@ import {
   NAMESPACE,
   getItem,
   getSummaries,
+  installCommand,
   installName,
   installUrl,
   type ItemSummary,
   readItemFile,
-  skillIntro,
 } from "@/lib/registry"
 import { AUTHOR, SITE_NAME, SITE_TAGLINE, pageMetadata, siteJsonLd } from "@/lib/seo"
 import { TESTIMONIALS } from "@/lib/testimonials"
@@ -26,7 +26,8 @@ import { CollectionCarousel } from "@/components/home/collection-carousel"
 import { Endpaper } from "@/components/home/endpaper"
 import { FileTear } from "@/components/home/file-tear"
 import { ItemIndex, type IndexEntry } from "@/components/home/item-index"
-import { CommandLine, Lead, PlateMarks, SectionHead } from "@/components/home/sheet"
+import { Lead, PlateMarks, SectionHead } from "@/components/home/sheet"
+import { SkillCards, getSkillSheet } from "@/components/home/skill-card"
 import { SponsorsBand } from "@/components/home/sponsors-band"
 import { SHARE_URL, Testimonials } from "@/components/home/testimonials"
 import { PillLink } from "@/components/home-primitives"
@@ -72,8 +73,7 @@ const INLINE_LINK =
 
 async function HomeSheet({ items, style }: { items: ItemSummary[]; style: UiStyle }) {
   const modern = style === "modern"
-  const command = (name: string) => `npx shadcn@latest add ${installName(name)}`
-  const skills = await Promise.all(items.filter((i) => i.kind === "skill").map((s) => getSkill(s)))
+  const skills = await Promise.all(items.filter((i) => i.kind === "skill").map((s) => getSkillSheet(s)))
   const intros = new Map(skills.map((s) => [s.name, s.intro]))
   const entries: IndexEntry[] = items.map((i) => ({
     name: i.name,
@@ -84,7 +84,7 @@ async function HomeSheet({ items, style }: { items: ItemSummary[]; style: UiStyl
     poster: i.poster,
     isNew: i.isNew,
     blurb: intros.get(i.name) ?? i.description,
-    command: command(i.name),
+    command: installCommand(i.name, i.kind),
   }))
   const first = items.find((i) => i.kind === "component") ?? items[0]
   const source = await getSource(UNWRAPPED)
@@ -128,7 +128,7 @@ async function HomeSheet({ items, style }: { items: ItemSummary[]; style: UiStyl
               </Way>
               <Way term="For agents">
                 <p>
-                  Every item is plain JSON at{" "}
+                  Every component is plain JSON at{" "}
                   <span className="font-mono text-[13px] text-foreground">/r/[name].json</span>, so v0, Cursor and
                   Claude Code can read the registry directly.
                 </p>
@@ -171,38 +171,15 @@ async function HomeSheet({ items, style }: { items: ItemSummary[]; style: UiStyl
             </span>
           </Lead>
 
-          <div className="mt-12 grid md:grid-cols-2 classic:border-t modern:gap-5">
-            {skills.map((s, i) => (
-              <article
-                key={s.name}
-                className="flex min-w-0 flex-col classic:border-b classic:py-8 classic:md:odd:border-r classic:md:odd:pr-10 classic:md:even:pl-10 modern:soft-surface modern:rounded-[28px] modern:p-7"
-              >
-                <p className="font-mono text-[10px] tracking-[.08em] text-muted-foreground uppercase">
-                  Skill {String(i + 1).padStart(2, "0")} · {s.fileCount} files
-                </p>
-                <h3 className="mt-3 font-serif text-3xl leading-[1.05] tracking-[-0.02em] text-balance">{s.title}</h3>
-                <p className="mt-4 line-clamp-5 leading-relaxed text-pretty text-muted-foreground">{s.intro}</p>
-                <ul className="mt-6 mb-8 font-mono text-[11px] leading-6 text-muted-foreground">
-                  {s.files.map((f) => (
-                    <li key={f} className="truncate">
-                      <span className="mr-2 text-foreground/30 select-none">├</span>
-                      {f}
-                    </li>
-                  ))}
-                  {s.more > 0 && (
-                    <li>
-                      <span className="mr-2 text-foreground/30 select-none">└</span>
-                      and {s.more} more
-                    </li>
-                  )}
-                </ul>
-                <CommandLine command={command(s.name)} className="mt-auto" />
-                <Link href={`/docs/${s.name}`} className={`${ARROW_LINK} mt-4 self-start`}>
-                  Read the skill <Arrow />
-                </Link>
-              </article>
-            ))}
-          </div>
+          <SkillCards skills={skills} className="mt-12" />
+
+          <p className="mt-8 text-sm leading-relaxed text-pretty text-muted-foreground">
+            Want more? We keep a short list of the best UI and design skills by other people, from Anthropic,
+            Vercel, Emil Kowalski and others.{" "}
+            <Link href="/skills#elsewhere" className={`${ARROW_LINK} ml-1 text-foreground`}>
+              All skills <Arrow />
+            </Link>
+          </p>
 
           <div className="grid gap-x-12 gap-y-6 pt-10 lg:grid-cols-12">
             <p className="font-mono text-[10px] leading-relaxed tracking-[.08em] text-muted-foreground uppercase lg:col-span-3">
@@ -268,7 +245,7 @@ async function HomeSheet({ items, style }: { items: ItemSummary[]; style: UiStyl
             </div>
           </div>
           <figure className="min-w-0 lg:col-span-5">
-            <Endpaper command={command("wax-seal")} />
+            <Endpaper command={installCommand("wax-seal", "component")} />
             <figcaption className="mt-4 font-mono text-[10px] tracking-[.08em] text-muted-foreground uppercase">
               Plate 4 · wax-seal on marbled-paper · drag to comb the ink
             </figcaption>
@@ -277,30 +254,6 @@ async function HomeSheet({ items, style }: { items: ItemSummary[]; style: UiStyl
       </section>
     </div>
   )
-}
-
-/** A skill's summary, the opening of its SKILL.md and the first few files it installs. */
-async function getSkill(summary: ItemSummary) {
-  const item = await getItem(summary.name)
-  const paths = item?.files?.map((f) => f.path) ?? []
-  const skillPath = paths.find((p) => p.endsWith("/SKILL.md"))
-  const skillMd = skillPath ? await readItemFile(skillPath) : null
-  // Paths as they read inside the skill's own folder, SKILL.md first.
-  const root = skillPath ? skillPath.slice(0, -"SKILL.md".length) : ""
-  const local = paths.map((p) => (p.startsWith(root) ? p.slice(root.length) : p))
-  const ordered = [...local.filter((p) => p === "SKILL.md"), ...local.filter((p) => p !== "SKILL.md")]
-  const shown = ordered.slice(0, 5)
-  return {
-    ...summary,
-    intro: plain((skillMd && skillIntro(skillMd)) || summary.description),
-    files: shown,
-    more: ordered.length - shown.length,
-  }
-}
-
-/** Markdown emphasis out, and a paragraph that led into a list ends as a sentence. */
-function plain(markdown: string) {
-  return markdown.replace(/[*_`]/g, "").replace(/:$/, ".")
 }
 
 /** The opening lines of a component's source, as the CLI writes it. */

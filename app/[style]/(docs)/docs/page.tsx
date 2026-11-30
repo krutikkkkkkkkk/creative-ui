@@ -29,7 +29,7 @@ export default async function DocsPage({ params }: { params: StyleParams }) {
   const [items, otherItems] = await Promise.all([getSummaries(style), getSummaries(other)])
   const skills = items.filter((i) => i.kind === "skill")
   const components = items.filter((i) => i.kind === "component")
-  const first = skills[0] ?? components[0]
+  const first = components[0]
   // Pieces listed in the other look only, so this page can point at them once that look is live.
   const elsewhere = isLiveUiStyle(other) ? otherItems.filter((i) => i.look === other).length : 0
 
@@ -66,8 +66,12 @@ export default async function DocsPage({ params }: { params: StyleParams }) {
           </ol>
         </div>
         <Note className="mt-4">
-          Components land in <Code>components/</Code>. Skills land in <Code>.claude/skills/</Code>, where Claude Code
-          picks them up automatically.
+          Components land in <Code>components/</Code>. Claude skills install with the skills CLI instead, into{" "}
+          <Code>.claude/skills/</Code>, where Claude Code picks them up automatically. See{" "}
+          <Link href="/skills" className="font-medium text-foreground underline underline-offset-4">
+            Skills
+          </Link>
+          .
         </Note>
       </Section>
 

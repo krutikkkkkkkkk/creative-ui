@@ -1,4 +1,4 @@
-import { getSummaries, GITHUB_URL, installName, SITE_URL, type ItemSummary } from "@/lib/registry"
+import { getSummaries, GITHUB_URL, installName, SITE_URL, SKILLS_SOURCE, type ItemSummary } from "@/lib/registry"
 import { DOCS_PAGES, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo"
 import { COLLECTIONS, UI_STYLES } from "@/lib/ui-style"
 
@@ -29,7 +29,7 @@ export async function GET() {
       `- Install an item: \`npx shadcn@latest add ${installName("<name>")}\`. The namespace is in the shadcn registry directory, so it needs no config.`,
       `- On an older shadcn CLI, install from the JSON URL: \`npx shadcn@latest add ${SITE_URL}/r/<name>.json\`.`,
       "- Components are React + Tailwind CSS v4 and import `cn` from `@/lib/utils`.",
-      "- Claude skills install into `.claude/skills/<name>/`.",
+      `- Claude skills don't use shadcn: \`npx skills add ${SKILLS_SOURCE} --skill <name>\` installs one into \`.claude/skills/<name>/\`. All skills: ${SITE_URL}/skills`,
     ].join("\n"),
     "## Docs",
     DOCS_PAGES.map((p) => `- [${p.title}](${SITE_URL}${p.path}): ${p.description}`).join("\n"),

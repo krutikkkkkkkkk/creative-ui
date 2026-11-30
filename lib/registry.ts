@@ -56,9 +56,9 @@ export function isNewItem(item: RegistryItem, now = Date.now()) {
   return Number.isFinite(added) && now - added < NEW_FOR_DAYS * 24 * 60 * 60 * 1000
 }
 
-async function readRegistry(): Promise<{ items: RegistryItem[] }> {
-  const file = await fs.readFile(path.join(process.cwd(), "registry.json"), "utf8")
-  return JSON.parse(file)
+async function readItemsFile(name: string): Promise<RegistryItem[]> {
+  const file = await fs.readFile(path.join(process.cwd(), name), "utf8")
+  return JSON.parse(file).items ?? []
 }
 
 export function kindOf(item: RegistryItem): ItemKind {
@@ -70,8 +70,11 @@ export function displayTitle(item: RegistryItem) {
   return (item.title ?? item.name).replace(/\s*\(Claude skill\)\s*$/i, "")
 }
 
+/** Components from registry.json (what shadcn builds into /r), then the Claude skills from
+    skills.json, which install with the skills CLI and are not in the shadcn registry. */
 export async function getItems(): Promise<RegistryItem[]> {
-  return (await readRegistry()).items ?? []
+  const [components, skills] = await Promise.all([readItemsFile("registry.json"), readItemsFile("skills.json")])
+  return [...components, ...skills]
 }
 
 /** Every item, or with `style` only the ones listed in that look. Item pages and /r/*.json serve all of them. */
@@ -113,6 +116,20 @@ export function installName(name: string) {
 /** Full JSON URL, for shadcn CLI versions that don't know the namespace. */
 export function installUrl(name: string) {
   return `${SITE_URL}/r/${name}.json`
+}
+
+/** The repo as `owner/name`, the source the skills CLI clones skills from. */
+export const SKILLS_SOURCE = GITHUB_URL.replace("https://github.com/", "")
+
+/** Skills install with the skills CLI straight from the GitHub repo, not with shadcn. Without
+    the runner, so InstallCommand can prefix npx, pnpm dlx and the rest. */
+export function skillsCommand(name: string) {
+  return `skills add ${SKILLS_SOURCE} --skill ${name}`
+}
+
+/** The whole install line for an item: the shadcn CLI for a component, the skills CLI for a skill. */
+export function installCommand(name: string, kind: ItemKind) {
+  return kind === "skill" ? `npx ${skillsCommand(name)}` : `npx shadcn@latest add ${installName(name)}`
 }
 
 /** First paragraph of a skill's SKILL.md body (after frontmatter and title). */

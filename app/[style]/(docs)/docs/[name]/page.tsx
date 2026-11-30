@@ -22,6 +22,7 @@ import {
   getSummaries,
   installName,
   installUrl,
+  skillsCommand,
   kindOf,
   readItemFile,
   SITE_URL,
@@ -130,19 +131,25 @@ export default async function ItemPage({ params }: Props) {
 
   const installation = (
     <Section title="Installation">
-      <InstallCommand target={installName(item.name)} />
-      <Note className="mt-4">
-        On an older shadcn CLI, use the URL:{" "}
-        <Code>
-          npx shadcn@latest add {installUrl(item.name)}
-        </Code>
-        {isSkill && (
-          <>
-            . Files go into{" "}
-            <Code>.claude/skills/{item.name}/</Code>
-          </>
-        )}
-      </Note>
+      {isSkill ? (
+        <>
+          <InstallCommand command={skillsCommand(item.name)} />
+          <Note className="mt-4">
+            The skills CLI reads the skill straight from the creative-ui GitHub repo. For Claude Code, the files go
+            into <Code>.claude/skills/{item.name}/</Code>.
+          </Note>
+        </>
+      ) : (
+        <>
+          <InstallCommand target={installName(item.name)} />
+          <Note className="mt-4">
+            On an older shadcn CLI, use the URL:{" "}
+            <Code>
+              npx shadcn@latest add {installUrl(item.name)}
+            </Code>
+          </Note>
+        </>
+      )}
       {item.docs && <Note className="mt-3">{item.docs}</Note>}
     </Section>
   )
@@ -207,9 +214,14 @@ export default async function ItemPage({ params }: Props) {
           {!isSkill && <OpenInV0Button name={item.name} className="h-8" />}
           <CopyForLlmButton name={item.name} />
           <Button variant="outline" size="sm" asChild>
-            <a href={`/r/${item.name}.json`} target="_blank" rel="noreferrer">
+            {/* Skills aren't in the shadcn registry: their source is the folder the skills CLI reads. */}
+            <a
+              href={isSkill ? `${GITHUB_URL}/tree/main/registry/skills/${item.name}` : `/r/${item.name}.json`}
+              target="_blank"
+              rel="noreferrer"
+            >
               <HugeiconsIcon icon={LinkSquare02Icon} strokeWidth={2} />
-              Registry JSON
+              {isSkill ? "View on GitHub" : "Registry JSON"}
             </a>
           </Button>
         </div>
