@@ -9,6 +9,7 @@ import { goldLeaf } from "./gold-leaf"
 import { grainOverlay } from "./grain-overlay"
 import { halftoneImage } from "./halftone-image"
 import { imageTrail } from "./image-trail"
+import { mailpick } from "./mailpick"
 import { marbledPaper } from "./marbled-paper"
 import { rotundaCarousel } from "./rotunda-carousel"
 import { scratchCard } from "./scratch-card"
@@ -41,4 +42,5 @@ export const docs: Record<string, ItemDocs> = {
   "scratch-card": scratchCard,
   sticker,
   "billow-gallery": billowGallery,
+  mailpick,
 }

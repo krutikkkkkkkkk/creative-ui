@@ -11,6 +11,7 @@ import { GoldLeafDemo } from "@/components/demos/gold-leaf-demo"
 import { GrainOverlayDemo } from "@/components/demos/grain-overlay-demo"
 import { HalftoneImageDemo } from "@/components/demos/halftone-image-demo"
 import { ImageTrailDemo } from "@/components/demos/image-trail-demo"
+import { MailpickDemo } from "@/components/demos/mailpick-demo"
 import { MarbledPaperDemo } from "@/components/demos/marbled-paper-demo"
 import { RotundaCarouselDemo } from "@/components/demos/rotunda-carousel-demo"
 import { ScratchCardDemo } from "@/components/demos/scratch-card-demo"
@@ -41,4 +42,5 @@ export const previews: Record<string, React.ComponentType> = {
   "scratch-card": ScratchCardDemo,
   sticker: StickerDemo,
   "billow-gallery": BillowGalleryDemo,
+  mailpick: MailpickDemo,
 }

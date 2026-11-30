@@ -281,6 +281,39 @@
       ]
     },
     {
+      "name": "mailpick",
+      "type": "registry:component",
+      "title": "Mailpick",
+      "description": "Turns every mailto link into a small menu: Gmail, Outlook, Outlook for work or school, Yahoo Mail, the default mail app, or copy the address. Wrap the app once and existing links just work, with to, cc, subject and body filled in. Phones keep their own mail app. Built on ui-sdk Menu, so focus, arrow keys and ARIA are done.",
+      "docs": "Add `@layer ui-sdk;` at the top of your global stylesheet, above `@import \"tailwindcss\"`. Then wrap your app in <MailpickProvider>.",
+      "meta": {
+        "look": "modern",
+        "addedAt": "2026-11-30"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.20",
+        "@ui-sdk/core@0.1.0-beta.20",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/blocks/mailpick/mailpick.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/new-york/lib/parse-mailto.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/new-york/lib/mailpick-providers.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "tear-reveal",
       "type": "registry:component",
       "title": "Tear Reveal",

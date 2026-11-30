@@ -1,3 +1,6 @@
+/* First, so the page's own styles win over the few rules @ui-sdk components inject into this layer. */
+@layer ui-sdk;
+
 @import "tailwindcss";
 @import "tw-animate-css";
 
