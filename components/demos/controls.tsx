@@ -17,7 +17,9 @@ export function DemoPanel({ className, ...props }: React.ComponentProps<"div">) 
     <div
       className={cn(
         "flex w-full max-w-3xl flex-col gap-4 sm:flex-row sm:items-stretch sm:gap-6",
-        className
+        className,
+        // Full screen (PreviewFrame): wider, but tied to the height so a landscape picture still fits.
+        "group-data-full/preview:max-w-[min(100%,calc(133dvh-8rem))] sm:group-data-full/preview:items-center"
       )}
       {...props}
     />
@@ -25,7 +27,7 @@ export function DemoPanel({ className, ...props }: React.ComponentProps<"div">) 
 }
 
 export function DemoControls({ className, ...props }: React.ComponentProps<"div">) {
-  return <Card data-demo-controls className={cn("w-full shrink-0 gap-4 p-4 shadow-none sm:w-56", className)} {...props} />
+  return <Card data-demo-controls className={cn("w-full shrink-0 gap-4 p-4 shadow-none group-data-[settings=hidden]/preview:hidden sm:w-56", className)} {...props} />
 }
 
 export function DemoStage({ className, ...props }: React.ComponentProps<"div">) {

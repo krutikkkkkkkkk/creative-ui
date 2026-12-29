@@ -42,6 +42,7 @@ import { CopyForLlmButton } from "@/components/copy-for-llm-button"
 import { JsonLd } from "@/components/json-ld"
 import { Code, DocFrame, Note, PageHeader, Pager, Section } from "@/components/docs-prose"
 import { OpenInV0Button } from "@/components/open-in-v0-button"
+import { PreviewFrame } from "@/components/preview-frame"
 import { previews } from "@/components/previews"
 import { InlineCode, PropsTable } from "@/components/props-table"
 
@@ -112,12 +113,9 @@ export default async function ItemPage({ params }: Props) {
         </TabsList>
         {Preview && (
           <TabsContent value="preview">
-            <div
-              data-preview
-              className="squircle grid min-h-96 place-items-center rounded-[32px] border p-4 classic:paper-grain modern:soft-well modern:border-transparent sm:p-8"
-            >
+            <PreviewFrame>
               <Preview />
-            </div>
+            </PreviewFrame>
           </TabsContent>
         )}
         <TabsContent value="code" className="flex flex-col gap-4">
