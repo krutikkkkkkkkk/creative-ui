@@ -18,6 +18,10 @@ import { scratchCard } from "./scratch-card"
 import { sticker } from "./sticker"
 import { tearReveal } from "./tear-reveal"
 import { waxSeal } from "./wax-seal"
+import { dissolvingView } from "./dissolving-view"
+import { versionStack } from "./version-stack"
+import { punchCard } from "./punch-card"
+import { wovenYear } from "./woven-year"
 import type { ItemDocs } from "./types"
 
 export type { ComponentApi, ExportDoc, ItemDocs, PropDoc } from "./types"
@@ -47,4 +51,8 @@ export const docs: Record<string, ItemDocs> = {
   "billow-gallery": billowGallery,
   "contact-sheet": contactSheet,
   mailpick,
+  "dissolving-view": dissolvingView,
+  "version-stack": versionStack,
+  "punch-card": punchCard,
+  "woven-year": wovenYear,
 }

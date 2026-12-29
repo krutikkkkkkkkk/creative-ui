@@ -19,6 +19,10 @@ import { RotundaCarouselDemo } from "@/components/demos/rotunda-carousel-demo"
 import { ScratchCardDemo } from "@/components/demos/scratch-card-demo"
 import { StickerDemo } from "@/components/demos/sticker-demo"
 import { TearRevealDemo } from "@/components/demos/tear-reveal-demo"
+import { DissolvingViewDemo } from "@/components/demos/dissolving-view-demo"
+import { VersionStackDemo } from "@/components/demos/version-stack-demo"
+import { PunchCardDemo } from "@/components/demos/punch-card-demo"
+import { WovenYearDemo } from "@/components/demos/woven-year-demo"
 import { WaxSealDemo } from "@/components/demos/wax-seal-demo"
 
 /**
@@ -47,4 +51,8 @@ export const previews: Record<string, React.ComponentType> = {
   "miura-map": MiuraMapDemo,
   sticker: StickerDemo,
   "billow-gallery": BillowGalleryDemo,
+  "dissolving-view": DissolvingViewDemo,
+  "version-stack": VersionStackDemo,
+  "punch-card": PunchCardDemo,
+  "woven-year": WovenYearDemo,
 }

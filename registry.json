@@ -73,6 +73,29 @@
       ]
     },
     {
+      "name": "dissolving-view",
+      "type": "registry:component",
+      "title": "Dissolving View",
+      "description": "Two pictures in one mount. Pull the paper tab and the second slides out from behind the first, slat by slat, the way Victorian movable books did it. Good for before and after, day and night, or then and now. Drag, tap or use the arrow keys. No dependencies.",
+      "meta": {
+        "look": "classic",
+        "addedAt": "2026-12-29"
+      },
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/blocks/dissolving-view/dissolving-view.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/new-york/lib/tactile-spring.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "contact-sheet",
       "type": "registry:component",
       "title": "Contact Sheet",
@@ -94,6 +117,77 @@
         {
           "path": "registry/new-york/blocks/contact-sheet/contact-sheet.tsx",
           "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "version-stack",
+      "type": "registry:component",
+      "title": "Version Stack",
+      "description": "Version history as a pile of pages. Drag the top sheet up to lift it off and see what was under it, flick through several, or scrub the timeline below. Restore any version from where you are. Follows your finger, keeps its speed when you let go, and works from the keyboard.",
+      "meta": {
+        "look": "modern",
+        "addedAt": "2026-12-29"
+      },
+      "registryDependencies": [
+        "utils",
+        "slider",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/blocks/version-stack/version-stack.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/new-york/lib/tactile-spring.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "punch-card",
+      "type": "registry:component",
+      "title": "Punch Card",
+      "description": "A loyalty card with real holes. Each punch cuts through the card, so whatever is behind it shows, and the paper disc drops away. Use it for rewards, streaks or onboarding steps, let people punch it or drive it from your data. Announced to screen readers. No dependencies.",
+      "meta": {
+        "look": "modern",
+        "addedAt": "2026-12-29"
+      },
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/blocks/punch-card/punch-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/new-york/lib/tactile-spring.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "woven-year",
+      "type": "registry:component",
+      "title": "Woven Year",
+      "description": "A year of activity woven as cloth. Every day is a patch of thread, over one and under one, coloured by how much happened, and the cloth weaves itself across as it comes into view. Hover, touch or use the arrow keys to read a day. Drawn once on canvas, any palette, no dependencies.",
+      "meta": {
+        "look": "modern",
+        "addedAt": "2026-12-29"
+      },
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/blocks/woven-year/woven-year.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/new-york/lib/tactile-spring.ts",
+          "type": "registry:lib"
         }
       ]
     },
