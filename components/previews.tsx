@@ -14,6 +14,7 @@ import { GrainOverlayDemo } from "@/components/demos/grain-overlay-demo"
 import { HalftoneImageDemo } from "@/components/demos/halftone-image-demo"
 import { ImageTrailDemo } from "@/components/demos/image-trail-demo"
 import { MarbledPaperDemo } from "@/components/demos/marbled-paper-demo"
+import { MiuraMapDemo } from "@/components/demos/miura-map-demo"
 import { RotundaCarouselDemo } from "@/components/demos/rotunda-carousel-demo"
 import { ScratchCardDemo } from "@/components/demos/scratch-card-demo"
 import { StickerDemo } from "@/components/demos/sticker-demo"
@@ -43,6 +44,7 @@ export const previews: Record<string, React.ComponentType> = {
   "scratch-card": ScratchCardDemo,
   "contact-sheet": ContactSheetDemo,
   mailpick: MailpickDemo,
+  "miura-map": MiuraMapDemo,
   sticker: StickerDemo,
   "billow-gallery": BillowGalleryDemo,
 }
