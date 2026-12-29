@@ -50,6 +50,29 @@
       ]
     },
     {
+      "name": "miura-map",
+      "type": "registry:component",
+      "title": "Miura Map",
+      "description": "A folded paper map that opens in both directions with one pull. The creases follow a real Miura fold, so every facet stays rigid while the sheet turns over and spreads flat. Drag, flick or tap to open it, push the corner in to close it, and put anything on the sheet: links and buttons work once it's flat. Optional printed cover, reduced-motion support, no dependencies.",
+      "meta": {
+        "look": "classic",
+        "addedAt": "2026-12-29"
+      },
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/blocks/miura-map/miura-map.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/new-york/lib/miura-fold.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "contact-sheet",
       "type": "registry:component",
       "title": "Contact Sheet",

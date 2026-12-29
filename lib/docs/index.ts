@@ -13,6 +13,7 @@ import { halftoneImage } from "./halftone-image"
 import { imageTrail } from "./image-trail"
 import { marbledPaper } from "./marbled-paper"
 import { rotundaCarousel } from "./rotunda-carousel"
+import { miuraMap } from "./miura-map"
 import { scratchCard } from "./scratch-card"
 import { sticker } from "./sticker"
 import { tearReveal } from "./tear-reveal"
@@ -40,6 +41,7 @@ export const docs: Record<string, ItemDocs> = {
   "gold-leaf": goldLeaf,
   "wax-seal": waxSeal,
   "tear-reveal": tearReveal,
+  "miura-map": miuraMap,
   "scratch-card": scratchCard,
   sticker,
   "billow-gallery": billowGallery,
