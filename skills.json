@@ -1,5 +1,5 @@
 {
-  "$comment": "Claude skills. Not part of the shadcn registry: people install them with `npx skills add krutikkkkkkkkk/creative-ui --skill <name>`, which reads registry/skills/<name>/ from GitHub. The site reads this file next to registry.json for the skill pages.",
+  "$comment": "Claude skills. Not part of the shadcn registry: people install them with `npx skills add heykrutik/creative-ui --skill <name>`, which reads registry/skills/<name>/ from GitHub. The site reads this file next to registry.json for the skill pages.",
   "items": [
     {
       "name": "classical-collage-web-design",

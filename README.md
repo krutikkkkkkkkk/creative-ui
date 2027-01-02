@@ -45,7 +45,7 @@ The script copies the repo (minus README and .git) into `registry/skills/<name>/
 writes the item into `skills.json`. Once pushed, people install it with:
 
 ```bash
-npx skills add krutikkkkkkkkk/creative-ui --skill classical-collage-web-design
+npx skills add heykrutik/creative-ui --skill classical-collage-web-design
 ```
 
 ## Deploy (Vercel)

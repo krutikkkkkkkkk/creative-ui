@@ -5,7 +5,7 @@ served at https://ui.krutikraut.com. It holds two kinds of items:
 
 - **Components** – React/Tailwind files installed with `npx shadcn@latest add`.
 - **Claude skills** – `SKILL.md` bundles installed into a project's `.claude/skills/` folder with
-  the [skills CLI](https://github.com/vercel-labs/skills): `npx skills add krutikkkkkkkkk/creative-ui --skill <name>`.
+  the [skills CLI](https://github.com/vercel-labs/skills): `npx skills add heykrutik/creative-ui --skill <name>`.
 
 Components are declared in `registry.json` and built into `public/r/*.json` by `shadcn build`.
 Skills are not in the shadcn registry: they are listed in `skills.json`, which the site reads for
@@ -86,7 +86,7 @@ The sync script copies the repo (minus `README.md`, `.git` and `.github`) into
 Re-run the same command to pull in updates from the skill repo.
 
 Commit both the files under `registry/skills/<name>/` and the `skills.json` change. Once pushed,
-the skill installs with `npx skills add krutikkkkkkkkk/creative-ui --skill <name>`.
+the skill installs with `npx skills add heykrutik/creative-ui --skill <name>`.
 
 To give an item a hero image, add `public/banners/<name>.png` (16:9, around 3200×1800). It is
 picked up automatically on the item page and used as the page's social preview image.

@@ -1,6 +1,6 @@
 // Pulls a Claude skill from a GitHub repo into registry/skills/<name>
 // and writes/updates its entry in skills.json. Skills are not in the shadcn registry: people
-// install them with `npx skills add krutikkkkkkkkk/creative-ui --skill <name>`.
+// install them with `npx skills add heykrutik/creative-ui --skill <name>`.
 //
 // Usage: node scripts/sync-skill.mjs <github-repo-url> [skill-name]
 //   e.g. node scripts/sync-skill.mjs https://github.com/krutikkkkkkkkk/classical-collage-web-design

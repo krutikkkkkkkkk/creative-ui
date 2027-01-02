@@ -10,7 +10,7 @@ import registryJson from "@/registry.json"
 import skillsJson from "@/skills.json"
 
 export const SITE_URL = "https://ui.krutikraut.com"
-export const GITHUB_URL = "https://github.com/krutikkkkkkkkk/creative-ui"
+export const GITHUB_URL = "https://github.com/heykrutik/creative-ui"
 export const NAMESPACE = "@creative-ui"
 /* creative-ui is run under Infinity Linkage. */
 export const COMPANY_NAME = "Infinity Linkage"
