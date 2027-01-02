@@ -50,7 +50,7 @@ export function LegalPage({
         <p className="mt-16 border-t pt-6 font-mono text-[11px] tracking-[.04em] text-muted-foreground">
           Questions? Open an issue on{" "}
           <a
-            href="https://github.com/krutikkkkkkkkk/creative-ui/issues"
+            href="https://github.com/heykrutik/creative-ui/issues"
             target="_blank"
             rel="noreferrer"
             className="underline underline-offset-4 hover:text-foreground"
