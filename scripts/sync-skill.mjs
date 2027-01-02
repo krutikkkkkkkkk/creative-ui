@@ -3,7 +3,7 @@
 // install them with `npx skills add heykrutik/creative-ui --skill <name>`.
 //
 // Usage: node scripts/sync-skill.mjs <github-repo-url> [skill-name]
-//   e.g. node scripts/sync-skill.mjs https://github.com/krutikkkkkkkkk/classical-collage-web-design
+//   e.g. node scripts/sync-skill.mjs https://github.com/heykrutik/classical-collage-web-design
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"

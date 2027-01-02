@@ -38,7 +38,7 @@ Skills are not in the shadcn registry. They live in `registry/skills/<name>/`, a
 To add a skill from a GitHub repo, or to pull in updates after you change it there:
 
 ```bash
-npm run sync:skill -- https://github.com/krutikkkkkkkkk/classical-collage-web-design
+npm run sync:skill -- https://github.com/heykrutik/classical-collage-web-design
 ```
 
 The script copies the repo (minus README and .git) into `registry/skills/<name>/` and

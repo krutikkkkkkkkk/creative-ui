@@ -3,7 +3,7 @@ import { GithubIcon } from "@hugeicons/core-free-icons"
 
 import { Button } from "@/components/ui/button"
 
-const GITHUB_URL = "https://github.com/krutikkkkkkkkk/creative-ui"
+const GITHUB_URL = "https://github.com/heykrutik/creative-ui"
 
 const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 })
 

@@ -32,7 +32,7 @@ export default function PrivacyPage() {
           </a>
           . The source code,
           including everything described on this page, is public on{" "}
-          <a href="https://github.com/krutikkkkkkkkk/creative-ui" target="_blank" rel="noreferrer">
+          <a href="https://github.com/heykrutik/creative-ui" target="_blank" rel="noreferrer">
             GitHub
           </a>
           .
@@ -124,7 +124,7 @@ export default function PrivacyPage() {
         <p>
           If this policy changes, the date at the top is updated and the change is visible in the repository
           history. Questions go to the project&apos;s{" "}
-          <a href="https://github.com/krutikkkkkkkkk/creative-ui/issues" target="_blank" rel="noreferrer">
+          <a href="https://github.com/heykrutik/creative-ui/issues" target="_blank" rel="noreferrer">
             issue tracker
           </a>
           .
