@@ -153,7 +153,7 @@ export function AppSidebar({ items, ...props }: { items: ItemSummary[] } & React
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton asChild>
-              <a href="https://github.com/krutikkkkkkkkk/creative-ui" target="_blank" rel="noreferrer">
+              <a href="https://github.com/heykrutik/creative-ui" target="_blank" rel="noreferrer">
                 <HugeiconsIcon icon={GithubIcon} strokeWidth={2} />
                 <span>GitHub</span>
                 <HugeiconsIcon icon={ArrowUpRight01Icon} className="ml-auto opacity-50" strokeWidth={2} />

@@ -81,7 +81,7 @@ export default function TermsPage() {
         <p>
           Pull requests are welcome. By contributing code to the repository you agree that it is released under the
           same MIT License as the rest of the project. See the{" "}
-          <a href="https://github.com/krutikkkkkkkkk/creative-ui/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">
+          <a href="https://github.com/heykrutik/creative-ui/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">
             contributing guide
           </a>
           .

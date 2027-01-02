@@ -14,7 +14,7 @@ the skill pages, and the skills CLI installs them straight from `registry/skills
 ## Setup
 
 ```bash
-git clone https://github.com/krutikkkkkkkkk/creative-ui
+git clone https://github.com/heykrutik/creative-ui
 cd creative-ui
 npm install
 npm run dev          # http://localhost:3000
@@ -125,6 +125,6 @@ Then:
 
 ## Reporting problems
 
-Open an issue at https://github.com/krutikkkkkkkkk/creative-ui/issues with the item name, the
+Open an issue at https://github.com/heykrutik/creative-ui/issues with the item name, the
 command you ran, and the full error output. For install failures, include the `components.json`
 of the target project.
